@@ -253,16 +253,21 @@ export const DATA = {
       video: "",
     },
     {
-      title: "MEGAHACK 2026",
+      title: "CareerBridge AI (MEGAHACK 2026)",
       href: "https://github.com/nikkkhil2935/MEGAHACK-2026_TEAM_S8UL",
       dates: "2026",
       active: true,
       description:
-        "Participated in MEGAHACK 2026 as Team S8UL. Built an innovative project to solve real-world challenges.",
+        "Built for MEGAHACK 2026 by Team S8UL. An AI-Powered Career Command Center featuring Live AI Voice Interviews, Semantic Job Matching, Personalized Learning Roadmaps, and Gamification. Integrates ElevenLabs TTS and Groq Whisper.",
       technologies: [
         "React",
-        "Next.js",
-        "Tailwind CSS"
+        "Node.js",
+        "Express.js",
+        "Groq LLaMA 3.3",
+        "Supabase",
+        "Tailwind CSS",
+        "Socket.io",
+        "Vite"
       ],
       links: [
         {
@@ -311,9 +316,9 @@ export const DATA = {
     {
       title: "MEGAHACK 2026",
       dates: "2026",
-      location: "Hackathon",
+      location: "Team S8UL",
       description:
-        "Participated in MEGAHACK 2026 as Team S8UL. Built an innovative project over the weekend to solve real-world challenges.",
+        "Built CareerBridge AI — an AI-Powered Career Command Center featuring Live AI Voice Interviews, Semantic Job Matching, and Personalized Roadmaps. Integrated ElevenLabs TTS and Groq LLMs.",
       image: "/megahack.svg",
       links: [
         {
