@@ -21,7 +21,7 @@ export const DATA = {
     "Full Stack Developer & AI Enthusiast. I love building AI-powered products and automating workflows. Actively shipping projects and competing in hackathons.",
   summary:
     "Final-year B.E. (IT) student at VCET, Vasai, with hands-on experience building production-ready, AI-integrated applications. [Coherence 2026 Top 5 Finalist](/#hackathons). Skilled in React.js, Next.js, Node.js, PostgreSQL, and cloud deployment. Passionate about [DevOps, workflow automation, and AI-powered tooling](/#projects) — with a proven track record across hackathons, internships, and independent projects.",
-  avatarUrl: "/me.png",
+  avatarUrl: "/pfp.png",
   skills: [
     { name: "React", icon: ReactLight },
     { name: "Next.js", icon: NextjsIconDark },
