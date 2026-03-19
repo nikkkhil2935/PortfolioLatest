@@ -102,7 +102,7 @@ export const DATA = {
   projects: [
     {
       title: "FlowReach AI",
-      href: "https://coherence-26-s8ul.onrender.com/dashboard", // ← your Render URL (update if different)
+      href: "https://coherence-26-s8ul.onrender.com/dashboard",
       dates: "2026",
       active: true,
       description:
@@ -120,7 +120,7 @@ export const DATA = {
       links: [
         {
           type: "Website",
-          href: "https://coherence-26-s8ul.onrender.com/dashboard", // ← update with exact Render URL
+          href: "https://coherence-26-s8ul.onrender.com/dashboard",
           icon: <Icons.globe className="size-3" />,
         },
         {
@@ -134,7 +134,7 @@ export const DATA = {
     },
     {
       title: "Precision AI Scout (VC Scout)",
-      href: "https://project-liart-omega-12.vercel.app/companies", // ← update with your exact live URL
+      href: "https://project-liart-omega-12.vercel.app/companies",
       dates: "2025",
       active: true,
       description:
@@ -152,7 +152,7 @@ export const DATA = {
       links: [
         {
           type: "Website",
-          href: "https://project-liart-omega-12.vercel.app/companies", // ← update with exact live URL
+          href: "https://project-liart-omega-12.vercel.app/companies",
           icon: <Icons.globe className="size-3" />,
         },
         {
@@ -258,9 +258,9 @@ export const DATA = {
       dates: "2026",
       active: true,
       description:
-        "Participated in MEGAHACK 2026 as Team S8UL. Built an innovative project over the weekend to solve real-world challenges.",
+        "Participated in MEGAHACK 2026 as Team S8UL. Built an innovative project to solve real-world challenges.",
       technologies: [
-        "React.js",
+        "React",
         "Next.js",
         "Tailwind CSS"
       ],
