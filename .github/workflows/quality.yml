@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: corepack enable
+      - run: pnpm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
@@ -34,7 +35,7 @@ jobs:
       - name: Dependency security
         run: pnpm audit --audit-level high
   lighthouse:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +43,7 @@ jobs:
         with:
           node-version: '22'
       - run: corepack enable
+      - run: pnpm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: npx --yes @lhci/cli@0.15.1 autorun
