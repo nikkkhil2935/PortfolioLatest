@@ -1,10 +1,7 @@
-"use client";
-
-import { AnimatePresence, motion, useInView, useReducedMotion, Variants } from "motion/react";
-import { useRef } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 interface BlurFadeProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   variant?: {
     hidden: { y: number };
@@ -17,49 +14,16 @@ interface BlurFadeProps {
   inViewMargin?: string;
   blur?: string;
 }
-const BlurFade = ({
-  children,
-  className,
-  variant,
-  duration = 0.4,
-  delay = 0,
-  yOffset = 6,
-  inView = false,
-  inViewMargin = "-50px",
-  blur = "6px",
-}: BlurFadeProps) => {
-  const ref = useRef(null);
-  const reducedMotion = useReducedMotion();
-  const inViewResult = useInView(ref, {
-    once: true,
-    ...(inViewMargin ? { margin: inViewMargin as any } : {})
-  });
-  const isInView = !inView || inViewResult;
-  const defaultVariants: Variants = {
-    hidden: { y: -yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { y: 0, opacity: 1, filter: `blur(0px)` },
-  };
-  const combinedVariants = variant || defaultVariants;
-  if (reducedMotion) return <div className={className}>{children}</div>;
-  return (
-    <AnimatePresence>
-      <motion.div
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: 0.04 + delay,
-          duration,
-          ease: "easeOut",
-        }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
-  );
-};
 
-export default BlurFade;
+// A progressive CSS enhancement: content is never dependent on hydration
+// or a motion animation completing in order to be visible.
+export default function BlurFade({
+  children, className, variant, duration = 0.4, delay = 0, yOffset = 6,
+}: BlurFadeProps) {
+  const style = {
+    "--reveal-offset": `${(variant?.hidden.y ?? -yOffset) - (variant?.visible.y ?? 0)}px`,
+    animationDuration: `${Math.max(0, duration)}s`,
+    animationDelay: `${Math.max(0, delay + 0.04)}s`,
+  } as CSSProperties;
+  return <div className={`portfolio-reveal ${className ?? ""}`} style={style}>{children}</div>;
+}

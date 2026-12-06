@@ -11,12 +11,12 @@ import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 const geist = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: "100 900",
+  weight: "variable",
 });
 
 const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: "100 900",
+  weight: "variable",
   variable: "--font-mono",
 });
 

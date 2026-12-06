@@ -237,3 +237,8 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 @media print { body { background: white !important; color: black !important; } body > header, nav, button { display: none !important; } .resume-page { max-width: none; } .resume-page article { break-inside: avoid; } }
 :focus-visible { outline: 2px solid var(--foreground); outline-offset: 4px; }
+
+/* Content remains visible with or without JavaScript, including mobile Safari. */
+@keyframes portfolio-reveal { from { transform: translateY(var(--reveal-offset, -6px)); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { .portfolio-reveal { animation-name: portfolio-reveal; animation-timing-function: ease-out; animation-fill-mode: none; } }
+@media (prefers-reduced-motion: reduce) { .portfolio-reveal { animation: none !important; } }

@@ -1,8 +1,5 @@
-"use client";
-
+import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
-import { motion, Variants } from "motion/react";
-import { useMemo } from "react";
 
 interface BlurFadeTextProps {
   text: string;
@@ -18,72 +15,24 @@ interface BlurFadeTextProps {
   yOffset?: number;
   animateByCharacter?: boolean;
 }
-const BlurFadeText = ({
-  text,
-  asHeading = false,
-  className,
-  variant,
-  duration = 0.4,
-  characterDelay = 0.03,
-  delay = 0,
-  yOffset = 8,
-  animateByCharacter = false,
-}: BlurFadeTextProps) => {
-  const defaultVariants: Variants = {
-    hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
-    visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-  };
-  const combinedVariants = variant || defaultVariants;
-  const characters = useMemo(() => Array.from(text), [text]);
 
-  if (animateByCharacter) {
-    return (
-      <div className="flex">
-        {characters.map((char, i) => {
-          const charVariants: Variants = {
-            hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
-            visible: { y: 0, opacity: 1, filter: "blur(0px)" },
-          };
-          return (
-            <motion.span
-              key={i}
-              initial="hidden"
-              animate="visible"
-              variants={charVariants}
-              transition={{
-                duration,
-                delay: delay + i * characterDelay,
-                ease: "easeOut",
-              }}
-              className={cn("inline-block", className)}
-              style={{ width: char.trim() === "" ? "0.2em" : "auto" }}
-            >
-              {char}
-            </motion.span>
-          );
-        })}
-      </div>
-    );
-  }
-
-  const Tag = asHeading ? motion.h1 : motion.span;
+export default function BlurFadeText({
+  text, asHeading = false, className, variant, duration = 0.4,
+  characterDelay = 0.03, delay = 0, yOffset = 8, animateByCharacter = false,
+}: BlurFadeTextProps) {
+  const Tag = asHeading ? "h1" : "span";
+  const style = (index = 0) => ({
+    "--reveal-offset": `${(variant?.hidden.y ?? -yOffset) - (variant?.visible.y ?? 0)}px`,
+    animationDuration: `${Math.max(0, duration)}s`,
+    animationDelay: `${Math.max(0, delay + index * characterDelay)}s`,
+  }) as CSSProperties;
   return (
     <div className="flex">
-      <Tag
-        initial="hidden"
-        animate="visible"
-        variants={combinedVariants}
-        transition={{
-          duration,
-          delay,
-          ease: "easeOut",
-        }}
-        className={cn("inline-block", className)}
-      >
-        {text}
+      <Tag className={cn("inline-block", !animateByCharacter && "portfolio-reveal", className)} style={animateByCharacter ? undefined : style()} aria-label={animateByCharacter ? text : undefined}>
+        {animateByCharacter ? Array.from(text).map((char, index) =>
+          <span key={index} aria-hidden="true" className="inline-block portfolio-reveal" style={style(index)}>{char === " " ? "\u00a0" : char}</span>
+        ) : text}
       </Tag>
     </div>
   );
-};
-
-export default BlurFadeText;
+}

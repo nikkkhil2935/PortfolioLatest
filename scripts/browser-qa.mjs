@@ -22,5 +22,28 @@ try {
   assert.deepEqual(result.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)})),[],"Homepage accessibility");
   await context.close();
  }
+ // Test actual visual visibility, not merely DOM existence. A blank page
+ // caused by zero-opacity animation wrappers must fail this regression check.
+ for(const javaScriptEnabled of [true,false]){
+  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3,javaScriptEnabled,reducedMotion:"no-preference"});
+  const page=await context.newPage();
+  const errors=[];
+  page.on("pageerror",e=>errors.push(e.message));
+  const response=await page.goto("http://localhost:3000/");
+  assert.equal(response?.status(),200);
+  for(const selector of ["#hero h1","#about h2","#work h2","#education h2","#skills h2","#projects h2","#hackathons h2","#contact h2"]){
+   const locator=page.locator(selector);
+   assert.equal(await locator.count(),1,selector);
+   assert.ok(await locator.evaluate(node=>{
+    for(let el=node;el;el=el.parentElement){
+     const style=getComputedStyle(el);
+     if(Number(style.opacity)===0||style.visibility==="hidden"||style.display==="none")return false;
+    }
+    return node.getBoundingClientRect().height>0;
+   }),selector+" invisible with JavaScript="+javaScriptEnabled);
+  }
+  assert.deepEqual(errors,[],"Unhandled browser errors");
+  await context.close();
+ }
  for(const path of ["/robots.txt","/sitemap.xml"]){const res=await fetch("http://localhost:3000"+path);assert.equal(res.status,200);}
 } finally {await browser.close();}
