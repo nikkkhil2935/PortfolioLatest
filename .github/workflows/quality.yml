@@ -1,0 +1,47 @@
+name: Portfolio quality
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - name: Install browser QA tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-qa" playwright@1.56.1 @axe-core/playwright@4.10.2
+          "$RUNNER_TEMP/portfolio-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser smoke and accessibility
+        run: |
+          pnpm start > "$RUNNER_TEMP/portfolio-server.log" 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          for i in $(seq 1 60); do curl -fsS http://localhost:3000/ >/dev/null && break; sleep 1; done
+          QA_TOOLS="$RUNNER_TEMP/portfolio-qa" node scripts/browser-qa.mjs
+      - name: Dependency security
+        run: pnpm audit --audit-level high
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: npx --yes @lhci/cli@0.15.1 autorun

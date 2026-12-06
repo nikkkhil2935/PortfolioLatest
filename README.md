@@ -1,47 +1,31 @@
-<div align="center">
-<img alt="Portfolio" src="https://github.com/dillionverma/portfolio/assets/16860528/57ffca81-3f0a-4425-b31d-094f61725455" width="90%">
-</div>
+# Nikhil Patil — Portfolio
 
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdillionverma%2Fportfolio)
+Personal portfolio, project showcase and technical blog built with Next.js App Router, React, TypeScript, Tailwind CSS and MDX.
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+## Local development
 
-# Features
+Node 22 and pnpm are recommended.
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+```sh
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-# Getting Started Locally
+Run `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build` before deployment.
 
-1. Clone this repository to your local machine:
+## Content
 
-   ```bash
-   git clone https://github.com/dillionverma/portfolio
-   ```
+- Profile, skills, work and projects: `src/data/resume.tsx`
+- Project pages: `src/app/work/[slug]/page.tsx`
+- Blog: `content/*.mdx`
+- Printable résumé: `/resume` (browser Print / Save as PDF)
+- SEO: sitemap, robots, page metadata and structured data
 
-2. Move to the cloned directory
+## Deployment and security
 
-   ```bash
-   cd portfolio
-   ```
+Confirm the production domain and Vercel repository before merging. The quality workflow runs lint, type checking, unit tests, production build, browser smoke checks, axe, Lighthouse and a dependency audit. Dependabot is configured for dependency and Actions updates. The existing Next.js lockfile requires an urgent verified upgrade: run `pnpm up next@16.5.0 eslint-config-next@16.5.0`, review and commit the regenerated lockfile, then rerun all checks. Do not deploy an unpatched release. CSP currently restricts framing, forms, base URL and plugins; tighten script/style directives only after testing framework-generated assets.
 
-3. Install dependencies:
+Project metrics, external links, client permissions and résumé accuracy should be checked before publishing. No traffic tracking is enabled by default.
 
-   ```bash
-   pnpm install
-   ```
-
-4. Start the local Server:
-
-   ```bash
-   pnpm dev
-   ```
-
-5. Open the [Config file](./src/data/resume.tsx) and make changes
-
-# License
-
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+Original template attribution and license: see LICENSE.
