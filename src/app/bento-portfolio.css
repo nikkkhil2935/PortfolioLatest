@@ -112,3 +112,6 @@ body:has(.bento-home) .portfolio-original-navigation { display: none; }
  .bento-stack-icons span {width:56px;height:56px;}
 }
 @media(prefers-reduced-motion:reduce) {.bento-home *, .bento-home *::before,.bento-home *::after {animation:none!important;transition:none!important;}}
+
+.bento-island-avatar {width:32px;height:32px;flex:0 0 32px;object-position:center 28%;}
+.bento-emoji {display:inline-block;background:none;-webkit-text-fill-color:initial;}

@@ -18,7 +18,7 @@ export const DATA = {
   description:
     "Software developer building full-stack products, cloud applications and AI-powered tools.",
   summary:
-    "B.E. Information Technology graduate from VCET (2026). I build and deploy web applications, workflow automation tools and practical cloud projects. I am interested in full-stack software engineering and DevOps, and enjoy turning ideas into working products.",
+    "B.E. Information Technology graduate from VCET (June 2026, CGPA 7.67/10). I build full-stack applications, browser-based products, AI integrations and cloud reliability projects. My work spans independent product development, hackathon team projects, real-time systems and open-source contributions.",
   avatarUrl: "/pfp.png",
   skills: [
     { name: "React", icon: ReactLight },
@@ -81,7 +81,7 @@ export const DATA = {
       start: "June 2024",
       end: "July 2024",
       description:
-        "Designed and deployed 3 responsive web applications using React.js and Tailwind CSS, using optimized component structure and lazy loading. Worked with Git and Vercel deployment workflows.",
+        "Built responsive web pages, worked on frontend layout and cross-browser debugging, and practiced Git-based development workflows.",
     },
   ],
 
@@ -97,8 +97,9 @@ export const DATA = {
   ],
 
   projects: [
-    { title: "Text to Handwriting", href: "https://texttohandwriting.me", dates: "2026", active: true, description: "Browser-based handwriting converter with customizable paper, fonts, ink and PDF export. Built and deployed as an independent web product.", technologies: ["Astro","TypeScript","Cloudflare"], links: [{ type: "Website", href: "https://texttohandwriting.me", icon: <Icons.globe className="size-3" /> }, { type: "Source", href: "https://github.com/nikkkhil2935/Text2handwriting", icon: <Icons.github className="size-3" /> }], image: "", video: "" },
-    { title: "KubeGuard", href: "https://github.com/nikkkhil2935/KubeGuard", dates: "2026", active: true, description: "Hackathon project exploring Kubernetes workload recovery, Prometheus monitoring, alerting and chaos testing.", technologies: ["Kubernetes","Docker","Prometheus","Grafana"], links: [{ type: "Source", href: "https://github.com/nikkkhil2935/KubeGuard", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
+    { title: "Text to Handwriting", href: "https://texttohandwriting.me", dates: "2026", active: true, description: "Independent browser-based document editor and handwriting rendering engine with customizable paper, ink, procedural handwriting effects, automatic pagination and PDF export. **411,000+ HTTP requests in a 30-day period**, reported from Cloudflare analytics in October 2026 (requests, not unique visitors).", technologies: ["Astro","React","TypeScript","Canvas","Cloudflare"], links: [{ type: "Website", href: "https://texttohandwriting.me", icon: <Icons.globe className="size-3" /> }, { type: "Source", href: "https://github.com/nikkkhil2935/Text2handwriting", icon: <Icons.github className="size-3" /> }], image: "", video: "" },
+    { title: "KubeGuard", href: "https://github.com/nikkkhil2935/KubeGuard", dates: "2026", active: true, description: "Team S8UL Kubernetes reliability engineering lab. FastAPI microservices, health probes, horizontal scaling, Prometheus/Grafana dashboards, Discord alerting and simulated pod failures demonstrate observability and recovery.", technologies: ["Kubernetes","Docker","Python","FastAPI","Prometheus","Grafana"], links: [{ type: "Source", href: "https://github.com/nikkkhil2935/KubeGuard", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
+    { title: "CollabCode", href: "https://github.com/nikkkhil2935/collaborative_IDE", dates: "2026", active: true, description: "Real-time collaborative browser IDE using Monaco and Yjs CRDTs for conflict-free editing, shared cursors, presence and language selection. Node.js and Socket.IO synchronize rooms with LevelDB persistence; containerized with Docker and deployed to AWS EC2 during development.", technologies: ["React","Node.js","Socket.IO","Yjs","Monaco","LevelDB","Docker","AWS EC2"], links: [{ type: "Source", href: "https://github.com/nikkkhil2935/collaborative_IDE", icon: <Icons.github className="size-3" /> }], image: "", video: "" },
     { title: "Jackpot Foods", href: "https://fish-sandy-sigma.vercel.app/", dates: "2026", active: true, description: "Mobile-first seafood ordering website prototype with a product catalogue, checkout and administrative order management.", technologies: ["Next.js","TypeScript","PostgreSQL","Tailwind CSS"], links: [{ type: "Website", href: "https://fish-sandy-sigma.vercel.app/", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
     { title: "ColdChain Pro", href: "https://github.com/nikkkhil2935/ColdChain-Pro", dates: "2025", active: true, description: "Machine learning project exploring cold-chain monitoring and predictive analytics.", technologies: ["Python","Machine Learning"], links: [{ type: "Source", href: "https://github.com/nikkkhil2935/ColdChain-Pro", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
     {
@@ -165,6 +166,14 @@ export const DATA = {
       image: "/projects/vcscout.png", // ← add a screenshot as /public/projects/vcscout.png
       video: "",
     },
+    { title: "Lumio Photos (TeleDrive)", href: "https://telegram-drive-three.vercel.app", dates: "2026", active: true, description: "Personal photo and video library using the user's Telegram account as storage. Features timeline navigation, original-quality media, resumable transfers, duplicate detection and optional local vault encryption.", technologies: ["TypeScript","Telegram MTProto","Web Crypto"], links: [{ type: "Website", href: "https://telegram-drive-three.vercel.app", icon: <Icons.globe className="size-3" /> },{ type: "Source", href: "https://github.com/nikkkhil2935/TeleDrive", icon: <Icons.github className="size-3" /> }], image: "", video: "" },
+    { title: "ResumeForge AI", href: "https://github.com/nikkkhil2935/ResumeForge-AI", dates: "2026", active: true, description: "Chrome Manifest V3 extension for extracting job descriptions, parsing résumé PDFs, generating AI-assisted tailoring suggestions and exporting a printable résumé. Uses Groq and local PDF parsing.", technologies: ["JavaScript","Chrome MV3","Groq","PDF.js"], links: [{ type: "Source", href: "https://github.com/nikkkhil2935/ResumeForge-AI", icon: <Icons.github className="size-3" /> }], image: "", video: "" },
+    { title: "AI-Assisted Job Application Tracker", href: "https://ai-assisted-job-application-tracker-phi.vercel.app", dates: "2026", active: true, description: "Full-stack application tracker with a drag-and-drop Kanban pipeline, AI job-description extraction, follow-up reminders, dashboard statistics, CSV export and authenticated per-user data.", technologies: ["React","TypeScript","Express","MongoDB","Groq","JWT"], links: [{ type: "Website", href: "https://ai-assisted-job-application-tracker-phi.vercel.app", icon: <Icons.globe className="size-3" /> },{ type: "Source", href: "https://github.com/nikkkhil2935/AI-Assisted-Job-Application-Tracker", icon: <Icons.github className="size-3" /> }], image: "", video: "" },
+    { title: "PhishGuard", href: "", dates: "2025–2026", active: true, description: "Final-year academic project exploring phishing-website detection using URL features, machine learning and browser integration. Developed as part of the engineering curriculum.", technologies: ["Python","Machine Learning","Browser Extension"], links: [], image: "", video: "" },
+    { title: "AccuNode AI", href: "https://accunode.ai/", dates: "2026", active: true, description: "Independent AI web project. Visit the product website to explore the current experience.", technologies: [], links: [{ type: "Website", href: "https://accunode.ai/", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
+    { title: "Reeva Stays", href: "https://reevastays.vercel.app/", dates: "2026", active: true, description: "Hospitality website concept for a villa stay, showcasing the property and simplifying guest enquiries. Portfolio demo, not a claim of a commissioned or launched client engagement.", technologies: ["Web Development"], links: [{ type: "Website", href: "https://reevastays.vercel.app/", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
+    { title: "Swagat Villa", href: "https://swagatvilla.vercel.app/", dates: "2026", active: true, description: "Responsive villa hospitality website concept with property presentation and enquiry-focused navigation. Portfolio demo.", technologies: ["Web Development"], links: [{ type: "Website", href: "https://swagatvilla.vercel.app/", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
+    { title: "Studio La Vie", href: "https://studio-phi-pink-75.vercel.app/", dates: "2026", active: true, description: "Website concept for an art studio and candle-bar experience with responsive layouts and scroll-driven interactions. Portfolio demo.", technologies: ["Next.js","React","TypeScript","Tailwind CSS","GSAP"], links: [{ type: "Website", href: "https://studio-phi-pink-75.vercel.app/", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
     {
       title: "FitFusion — Fitness Tracker",
       href: "",
@@ -255,7 +264,7 @@ export const DATA = {
     },
     {
       title: "CareerBridge AI (MEGAHACK 2026)",
-      href: "https://github.com/nikkkhil2935/MEGAHACK-2026_TEAM_S8UL",
+      href: "https://github.com/nikkkhil2935/CareerBridge-AI",
       dates: "2026",
       active: true,
       description:
@@ -273,7 +282,7 @@ export const DATA = {
       links: [
         {
           type: "Source",
-          href: "https://github.com/nikkkhil2935/MEGAHACK-2026_TEAM_S8UL",
+          href: "https://github.com/nikkkhil2935/CareerBridge-AI",
           icon: <Icons.github className="size-3" />,
         },
       ],
@@ -325,7 +334,7 @@ export const DATA = {
         {
           title: "GitHub",
           icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/nikkkhil2935/MEGAHACK-2026_TEAM_S8UL",
+          href: "https://github.com/nikkkhil2935/CareerBridge-AI",
         },
       ],
     },

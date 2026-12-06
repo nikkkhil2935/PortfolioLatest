@@ -32,7 +32,7 @@ export default function BentoPortfolio() {
       <header className="bento-island-wrap">
         <nav aria-label="Main navigation" className="bento-island">
           <button type="button" className="bento-island-button" aria-expanded={menu} aria-controls="bento-menu" aria-label={menu?"Close menu":"Open portfolio menu"} onClick={()=>setMenu(!menu)}>
-            <Image src={DATA.avatarUrl} alt="" width={32} height={32} className="bento-island-avatar"/>
+            <Image src={DATA.avatarUrl} alt="" width={96} height={96} sizes="32px" className="bento-island-avatar"/>
             <span className="bento-dot-font">AVAILABLE</span><span className="bento-island-divider"/><span className="bento-island-clock">{time}</span>
             {menu?<X size={15}/>:<span className="bento-signal" aria-hidden="true"><i/><i/><i/><i/></span>}
           </button>
@@ -42,7 +42,7 @@ export default function BentoPortfolio() {
       <section className="bento-grid" aria-label="Portfolio overview">
         <article className="bento-tile bento-intro">
           <div className="bento-intro-top"><Link href="/" aria-label="Nikhil Patil — home" className="bento-logo"><svg viewBox="0 0 44 44" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><path d="M5 39V5L23 39V5H39V22H23"/></svg></Link><div className="bento-date"><span>{day}</span><strong className="bento-dot-font">{time}</strong></div></div>
-          <div><h1 className="bento-headline bento-dot-font">HELLO: I&apos;M NIKHIL<br/>FULL-STACK + CLOUD<br/>&amp; SOFTWARE DEVELOPER.</h1>
+          <div><h1 className="bento-headline bento-dot-font">HELLO: I&apos;M NIKHIL <span className="bento-emoji">👋</span><br/>FULL-STACK + CLOUD<br/>&amp; SOFTWARE DEVELOPER.</h1>
             <ul className="bento-socials" aria-label="Social links">
               <li><Social href={github.url} label={github.name}><github.icon className="size-3.5"/></Social></li>
               <li><Social href={linkedin.url} label={linkedin.name}><linkedin.icon className="size-3.5"/></Social></li>
@@ -51,7 +51,7 @@ export default function BentoPortfolio() {
             </ul>
           </div>
         </article>
-        <div className="bento-tile bento-photo"><Image src={DATA.avatarUrl} alt="Portrait of Nikhil Patil" fill sizes="(max-width: 639px) 50vw, 25vw" preload className="bento-portrait"/></div>
+        <div className="bento-tile bento-photo"><Image src={DATA.avatarUrl} alt="Portrait of Nikhil Patil" fill sizes="(max-width: 639px) 50vw, (max-width: 1023px) 25vw, 30vw" preload className="bento-portrait"/></div>
         <div className="bento-tile bento-status"><div><p className="bento-label">Status</p><p className="bento-status-text"><span className="bento-online-dot"/>AVAILABLE</p></div><button type="button" aria-label="Availability details" aria-expanded={!available} onClick={()=>setAvailable(!available)} className="bento-arrow"><Plus size={17}/></button>{!available&&<div className="bento-status-pop"><p>Open to software engineering and freelance opportunities.</p><a href={DATA.contact.social.email.url}>Get in touch</a></div>}</div>
         <button type="button" className="bento-tile bento-theme" aria-label={dark?"Switch to light mode":"Switch to dark mode"} aria-pressed={dark} onClick={()=>setDark(!dark)}>{dark?<Moon size={20}/>:<Sun size={20}/>}<span>SWITCH TO {dark?"LIGHT":"DARK"} MODE.</span></button>
         <Link className="bento-tile bento-link bento-works" href="/works"><div><p className="bento-label">Works</p><h2>VIEW MY WORK</h2></div><Arrow/></Link>
