@@ -67,6 +67,7 @@ export function ProjectCard({
           href={href || "#"}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label={`Open ${title}`}
           className="block"
         >
           {video ? (
@@ -81,7 +82,7 @@ export function ProjectCard({
           ) : image ? (
             <ProjectImage src={image} alt={title} />
           ) : (
-            <div className="w-full h-48 bg-muted" />
+            <div className="flex w-full h-48 items-center justify-center bg-muted px-5 text-center text-sm font-medium text-muted-foreground">{title}</div>
           )}
         </Link>
         {links && links.length > 0 && (

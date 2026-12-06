@@ -16,8 +16,10 @@ try {
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+" horizontal overflow");
   }
   await page.goto("http://localhost:3000/");
+  await page.getByRole("link",{name:"Home",exact:true}).click();
+  await page.getByRole("button",{name:"Toggle color theme"}).click();
   const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
-  assert.deepEqual(result.violations.map(v=>({id:v.id,impact:v.impact})),[],"Homepage accessibility");
+  assert.deepEqual(result.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)})),[],"Homepage accessibility");
   await context.close();
  }
  for(const path of ["/robots.txt","/sitemap.xml"]){const res=await fetch("http://localhost:3000"+path);assert.equal(res.status,200);}
