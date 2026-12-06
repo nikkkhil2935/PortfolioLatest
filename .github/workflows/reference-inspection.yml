@@ -1,0 +1,41 @@
+name: Reference design inspection (REA)
+on:
+  push:
+    branches: [feat/reference-portfolio-redesign]
+    paths: ['.github/workflows/reference-inspection.yml', 'scripts/reference-inspection.mjs']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Prepare isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/reference-tools" --no-audit --no-fund playwright@1.56.1
+          google-chrome --headless=new --no-sandbox --disable-dev-shm-usage --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 --user-data-dir="$RUNNER_TEMP/reference-browser" about:blank > "$RUNNER_TEMP/reference-chrome.log" 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:9222/json/version >/dev/null && break; sleep 1; done
+      - name: Inspect public page layout
+        env:
+          REFERENCE_TOOLS: ${{ runner.temp }}/reference-tools
+        run: node scripts/reference-inspection.mjs
+      - name: Run official REA browser inspection
+        run: |
+          npm view rea-agents@6.4.0 version
+          npx --yes rea-agents@6.4.0 list-browser-targets http://127.0.0.1:9222 --json > reference-evidence/rea-targets.json
+          node -e "const j=require('./reference-evidence/rea-targets.json'); console.log(JSON.stringify(j).slice(0,4000))"
+          TARGET_ID=$(node -e "fetch('http://127.0.0.1:9222/json/list').then(r=>r.json()).then(a=>{const t=a.find(p=>p.type==='page'&&p.url.includes('kartiksabale.com'));if(!t)process.exit(1);console.log(t.id)})")
+          npx --yes rea-agents@6.4.0 inspect-web-page http://127.0.0.1:9222 "$TARGET_ID" --observation-ms 1000 --include-accessibility-text --json > reference-evidence/rea-page.json
+          node -e "const j=require('./reference-evidence/rea-page.json'); console.log('REA_RESULT_KEYS',Object.keys(j));console.log(JSON.stringify(j).slice(0,10000))"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-design-evidence
+          path: reference-evidence/
+          retention-days: 3
