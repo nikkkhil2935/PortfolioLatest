@@ -47,6 +47,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       title,
       description,
@@ -114,7 +115,7 @@ export default async function Blog({
   }).replace(/</g, "\\u003c");
 
   return (
-    <section id="blog">
+    <main id="main-content">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -188,6 +189,6 @@ export default async function Blog({
           )}
         </div>
       </nav>
-    </section>
+    </main>
   );
 }
