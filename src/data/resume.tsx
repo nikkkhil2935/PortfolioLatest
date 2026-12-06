@@ -5,22 +5,20 @@ import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
 import { Typescript } from "@/components/ui/svgs/typescript";
 import { Nodejs } from "@/components/ui/svgs/nodejs";
 import { Python } from "@/components/ui/svgs/python";
-import { Golang } from "@/components/ui/svgs/golang";
 import { Postgresql } from "@/components/ui/svgs/postgresql";
 import { Docker } from "@/components/ui/svgs/docker";
 import { Kubernetes } from "@/components/ui/svgs/kubernetes";
-import { Java } from "@/components/ui/svgs/java";
 
 export const DATA = {
   name: "Nikhil Patil",
   initials: "NP",
-  url: "https://nikhilpatil.dev", // update once deployed
+  url: "https://nikhilpatil.vercel.app",
   location: "Vasai-Virar, Maharashtra",
   locationLink: "https://www.google.com/maps/place/Vasai-Virar,+Maharashtra",
   description:
-    "Full Stack Developer & AI Enthusiast. I love building AI-powered products and automating workflows. Actively shipping projects and competing in hackathons.",
+    "Software developer building full-stack products, cloud applications and AI-powered tools.",
   summary:
-    "Final-year B.E. (IT) student at VCET, Vasai, with hands-on experience building production-ready, AI-integrated applications. [Coherence 2026 Top 5 Finalist](/#hackathons). Skilled in React.js, Next.js, Node.js, PostgreSQL, and cloud deployment. Passionate about [DevOps, workflow automation, and AI-powered tooling](/#projects) — with a proven track record across hackathons, internships, and independent projects.",
+    "B.E. Information Technology graduate from VCET (2026). I build and deploy web applications, workflow automation tools and practical cloud projects. I am interested in full-stack software engineering and DevOps, and enjoy turning ideas into working products.",
   avatarUrl: "/pfp.png",
   skills: [
     { name: "React", icon: ReactLight },
@@ -38,7 +36,6 @@ export const DATA = {
   ],
   contact: {
     email: "nikhilpatil29032005@gmail.com",
-    tel: "+919373565412",
     social: {
       GitHub: {
         name: "GitHub",
@@ -84,7 +81,7 @@ export const DATA = {
       start: "June 2024",
       end: "July 2024",
       description:
-        "Designed and deployed 3 responsive web applications using React.js and Tailwind CSS, improving UI performance by 30% through optimized component structure and lazy loading. Automated CI/CD workflows via Git and Vercel, shortening deployment cycles by 40% and enabling zero-downtime releases.",
+        "Designed and deployed 3 responsive web applications using React.js and Tailwind CSS, using optimized component structure and lazy loading. Worked with Git and Vercel deployment workflows.",
     },
   ],
 
@@ -92,7 +89,7 @@ export const DATA = {
     {
       school: "Vidyavardhini College of Engineering & Technology (VCET)",
       href: "https://vcet.edu.in",
-      degree: "Bachelor of Engineering in Information Technology (B.E. IT) — CGPA: 7.5/10",
+      degree: "Bachelor of Engineering in Information Technology (B.E. IT) — CGPA: 7.67/10",
       logoUrl: "/vcet.svg", // logo added
       start: "2022",
       end: "2026",
@@ -100,6 +97,10 @@ export const DATA = {
   ],
 
   projects: [
+    { title: "Text to Handwriting", href: "https://texttohandwriting.me", dates: "2026", active: true, description: "Browser-based handwriting converter with customizable paper, fonts, ink and PDF export. Built and deployed as an independent web product.", technologies: ["Astro","TypeScript","Cloudflare"], links: [{ type: "Website", href: "https://texttohandwriting.me", icon: <Icons.globe className="size-3" /> }, { type: "Source", href: "https://github.com/nikkkhil2935/Text2handwriting", icon: <Icons.github className="size-3" /> }], image: "", video: "" },
+    { title: "KubeGuard", href: "https://github.com/nikkkhil2935/KubeGuard", dates: "2026", active: true, description: "Hackathon project exploring Kubernetes workload recovery, Prometheus monitoring, alerting and chaos testing.", technologies: ["Kubernetes","Docker","Prometheus","Grafana"], links: [{ type: "Source", href: "https://github.com/nikkkhil2935/KubeGuard", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
+    { title: "Jackpot Foods", href: "https://fish-sandy-sigma.vercel.app/", dates: "2026", active: true, description: "Mobile-first seafood ordering website prototype with a product catalogue, checkout and administrative order management.", technologies: ["Next.js","TypeScript","PostgreSQL","Tailwind CSS"], links: [{ type: "Website", href: "https://fish-sandy-sigma.vercel.app/", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
+    { title: "ColdChain Pro", href: "https://github.com/nikkkhil2935/ColdChain-Pro", dates: "2025", active: true, description: "Machine learning project exploring cold-chain monitoring and predictive analytics.", technologies: ["Python","Machine Learning"], links: [{ type: "Source", href: "https://github.com/nikkkhil2935/ColdChain-Pro", icon: <Icons.globe className="size-3" /> }], image: "", video: "" },
     {
       title: "FlowReach AI",
       href: "https://coherence-26-s8ul.onrender.com/dashboard",
@@ -125,7 +126,7 @@ export const DATA = {
         },
         {
           type: "Source",
-          href: "https://github.com/nikkkhil2935", // ← update with repo link
+          href: "https://github.com/nikkkhil2935/FlowReachAI",
           icon: <Icons.github className="size-3" />,
         },
       ],
@@ -157,7 +158,7 @@ export const DATA = {
         },
         {
           type: "Source",
-          href: "https://github.com/nikkkhil2935", // ← update with repo link
+          href: "https://github.com/nikkkhil2935/VC-Scout",
           icon: <Icons.github className="size-3" />,
         },
       ],
@@ -166,7 +167,7 @@ export const DATA = {
     },
     {
       title: "FitFusion — Fitness Tracker",
-      href: "https://fitfusion.vercel.app", // ← update with your Vercel URL
+      href: "",
       dates: "2025",
       active: true,
       description:
@@ -186,12 +187,12 @@ export const DATA = {
       links: [
         {
           type: "Website",
-          href: "https://fitfusion.vercel.app", // ← update with exact Vercel URL
+          href: "",
           icon: <Icons.globe className="size-3" />,
         },
         {
           type: "Source",
-          href: "https://github.com/nikkkhil2935", // ← update with repo link
+          href: "",
           icon: <Icons.github className="size-3" />,
         },
       ],
@@ -200,7 +201,7 @@ export const DATA = {
     },
     {
       title: "Bot Detection System",
-      href: "https://github.com/nikkkhil2935", // ← update with repo link
+      href: "",
       dates: "2025",
       active: true,
       description:
@@ -218,7 +219,7 @@ export const DATA = {
       links: [
         {
           type: "Source",
-          href: "https://github.com/nikkkhil2935", // ← update with repo link
+          href: "",
           icon: <Icons.github className="size-3" />,
         },
       ],
@@ -227,7 +228,7 @@ export const DATA = {
     },
     {
       title: "Smart AID — Smart Blind Stick",
-      href: "https://github.com/nikkkhil2935", // ← update with repo link
+      href: "",
       dates: "2024",
       active: true,
       description:
@@ -245,7 +246,7 @@ export const DATA = {
       links: [
         {
           type: "Source",
-          href: "https://github.com/nikkkhil2935", // ← update with repo link
+          href: "",
           icon: <Icons.github className="size-3" />,
         },
       ],
@@ -309,7 +310,7 @@ export const DATA = {
         {
           title: "GitHub",
           icon: <Icons.github className="h-4 w-4" />,
-          href: "https://github.com/nikkkhil2935",
+          href: "https://github.com/nikkkhil2935/KubeGuard",
         },
       ],
     },
