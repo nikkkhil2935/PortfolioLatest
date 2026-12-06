@@ -1,0 +1,6 @@
+import { DATA } from "@/data/resume";
+import { projects } from "@/lib/projects";
+import type { Metadata } from "next";
+import PrintButton from "@/components/print-button";
+export const metadata:Metadata={title:"Résumé",alternates:{canonical:"/resume"}};
+export default function Resume(){return <main id="main-content" className="resume-page max-w-3xl space-y-6"><header className="space-y-2"><h1 className="text-4xl font-semibold">{DATA.name}</h1><p>{DATA.description}</p><p>{DATA.contact.email} · {DATA.location}</p><PrintButton/></header><section><h2 className="text-xl font-semibold">Education</h2>{DATA.education.map(e=><p key={e.school}>{e.school} · {e.degree} ({e.start}–{e.end})</p>)}</section><section><h2 className="text-xl font-semibold">Experience</h2>{DATA.work.map(w=><article key={w.company}><h3 className="font-medium">{w.title} · {w.company}</h3><p>{w.start}–{w.end}</p><p>{w.description}</p></article>)}</section><section><h2 className="text-xl font-semibold">Skills</h2><p>{DATA.skills.map(s=>s.name).join(", ")}</p></section><section className="space-y-3"><h2 className="text-xl font-semibold">Selected projects</h2>{projects.slice(0,5).map(p=><article key={p.slug}><h3 className="font-medium">{p.title}</h3><p>{p.description.replace(/\*\*/g,"")}</p></article>)}</section></main>;}
