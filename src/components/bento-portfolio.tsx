@@ -3,7 +3,7 @@
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ArrowRight, ChevronDown, Code2, FileText, GitBranch, Mail, Moon, Plus, Sun, X } from "lucide-react";
+import { ArrowUpRight, ArrowRight, FileText, Mail, Moon, Plus, Sun, X } from "lucide-react";
 import { DATA } from "@/data/resume";
 
 const subscribe = (callback: () => void) => {
