@@ -40,7 +40,7 @@ const BlurFade = ({
     visible: { y: 0, opacity: 1, filter: `blur(0px)` },
   };
   const combinedVariants = variant || defaultVariants;
-  if (reducedMotion || !inView) return <div className={className}>{children}</div>;
+  if (reducedMotion) return <div className={className}>{children}</div>;
   return (
     <AnimatePresence>
       <motion.div

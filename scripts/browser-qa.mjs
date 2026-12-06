@@ -7,7 +7,8 @@ const AxeBuilder = require("@axe-core/playwright").default;
 const browser=await chromium.launch();
 try {
  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
-  const page=await browser.newPage({viewport,reducedMotion:"reduce"});
+  const context=await browser.newContext({viewport,reducedMotion:"reduce"});
+  const page=await context.newPage();
   for(const path of ["/","/blog","/resume","/work/text-to-handwriting","/work/kubeguard"]){
    const response=await page.goto("http://localhost:3000"+path);
    assert.equal(response?.status(),200,path);
@@ -17,7 +18,7 @@ try {
   await page.goto("http://localhost:3000/");
   const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
   assert.deepEqual(result.violations.map(v=>({id:v.id,impact:v.impact})),[],"Homepage accessibility");
-  await page.close();
+  await context.close();
  }
  for(const path of ["/robots.txt","/sitemap.xml"]){const res=await fetch("http://localhost:3000"+path);assert.equal(res.status,200);}
 } finally {await browser.close();}

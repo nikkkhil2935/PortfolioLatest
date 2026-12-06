@@ -6,6 +6,7 @@ import { useMemo } from "react";
 
 interface BlurFadeTextProps {
   text: string;
+  asHeading?: boolean;
   className?: string;
   variant?: {
     hidden: { y: number };
@@ -19,6 +20,7 @@ interface BlurFadeTextProps {
 }
 const BlurFadeText = ({
   text,
+  asHeading = false,
   className,
   variant,
   duration = 0.4,
@@ -64,9 +66,10 @@ const BlurFadeText = ({
     );
   }
 
+  const Tag = asHeading ? motion.h1 : motion.span;
   return (
     <div className="flex">
-      <motion.span
+      <Tag
         initial="hidden"
         animate="visible"
         variants={combinedVariants}
@@ -78,7 +81,7 @@ const BlurFadeText = ({
         className={cn("inline-block", className)}
       >
         {text}
-      </motion.span>
+      </Tag>
     </div>
   );
 };
