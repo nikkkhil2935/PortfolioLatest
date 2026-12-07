@@ -35,7 +35,7 @@ export default function BentoPortfolio() {
             </ul>
           </div>
         </article>
-        <div className="bento-tile bento-photo"><Image src="/me.png" alt="Portrait of Nikhil Patil" fill unoptimized preload className="bento-portrait"/></div>
+        <div className="bento-tile bento-photo"><div className="bento-photo-frame"><Image src="/me.png" alt="Portrait of Nikhil Patil" fill unoptimized preload className="bento-portrait"/></div></div>
         <div className="bento-tile bento-status"><div><p className="bento-label">Status</p><p className="bento-status-text"><span className="bento-online-dot"/>AVAILABLE</p></div><a href={DATA.contact.social.email.url} aria-label="Hire me — email Nikhil" className="bento-arrow"><Plus size={17}/></a></div>
         <button type="button" className="bento-tile bento-theme" aria-label={dark?"Switch to light mode":"Switch to dark mode"} aria-pressed={dark} onClick={()=>setTheme(dark?"light":"dark")}>{dark?<Moon size={20}/>:<Sun size={20}/>}<span>SWITCH TO {dark?"LIGHT":"DARK"} MODE.</span></button>
         <Link className="bento-tile bento-link bento-works" href="/projects" aria-label="Works — view my work"><div><p className="bento-label">Works</p><h2>VIEW MY WORK</h2></div><Arrow/></Link>

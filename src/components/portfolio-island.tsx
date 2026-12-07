@@ -3,7 +3,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ArrowRight, Mail, X } from "lucide-react";
+import { ArrowUpRight, FileText, Mail, Moon, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
 import { DATA } from "@/data/resume";
 
 const subscribe=(callback:()=>void)=>{
@@ -20,13 +21,20 @@ export function usePortfolioClock(){
     day:new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",weekday:"long"}).format(date),
   }:{time:"--:--",day:"India"};
 }
-const routes=[["Home","/"],["Works","/projects"],["About","/story"],["Journal","/content"],["Resources","/resources"],["Résumé","/resume"]];
+const routes=[["Home","/","Home"],["Projects","/projects","Works"],["Content","/content","Journal"],["Story","/story","About"],["Resources","/resources","Resources"]];
+const mountedSubscribe=()=>()=>{};
+const mountedClient=()=>true;
+const mountedServer=()=>false;
 function isActive(path:string,href:string){
  return path===href||(href==="/projects"&&path.startsWith("/work/"))||(href==="/content"&&path.startsWith("/blog/"));
 }
 export default function PortfolioIsland(){
  const pathname=usePathname();
  const {time}=usePortfolioClock();
+ const {resolvedTheme,setTheme}=useTheme();
+ const mounted=useSyncExternalStore(mountedSubscribe,mountedClient,mountedServer);
+ const dark=mounted&&resolvedTheme==="dark";
+ const section=pathname==="/"?"Available":pathname.startsWith("/work/")?"Projects":pathname.startsWith("/blog/")?"Content":routes.find(([,href])=>href===pathname)?.[0]??(pathname==="/resume"?"Résumé":"Available");
  const [openPath,setOpenPath]=useState<string|null>(null);
  const open=openPath===pathname;
  const nav=useRef<HTMLElement>(null);
@@ -38,16 +46,22 @@ export default function PortfolioIsland(){
   return ()=>document.removeEventListener("pointerdown",outside);
  },[open]);
  return <header className="bento-island-wrap">
-  <nav ref={nav} aria-label="Main navigation" className="bento-island" onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();setOpenPath(null);trigger.current?.focus();}}}>
+  <nav ref={nav} aria-label="Main navigation" className="bento-island" data-expanded={open} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();setOpenPath(null);trigger.current?.focus();}}}>
    <button ref={trigger} type="button" className="bento-island-button" aria-expanded={open} aria-controls="bento-menu" aria-label={open?"Close menu":"Open portfolio menu"} onClick={()=>setOpenPath(open?null:pathname)}>
-    <Image src="/me.png" alt="" width={32} height={32} unoptimized className="bento-island-avatar"/>
-    <span className="bento-dot-font">AVAILABLE</span><span className="bento-island-divider" aria-hidden="true"/><span className="bento-island-clock">{time}</span>
-    {open?<X size={15}/>:<span className="bento-signal" aria-hidden="true"><i/><i/><i/><i/></span>}
+    <Image src="/me.png" alt="" width={44} height={44} unoptimized className="bento-island-avatar"/>
+    {open?<span className="island-profile-text"><span className="bento-dot-font">{DATA.name}</span><span className="island-profile-meta"><i/>Open to work · Vasai {time}</span></span>:<><span className="bento-dot-font">{section}</span><span className="bento-island-divider" aria-hidden="true"/><span className="bento-island-clock">{time}</span><span className="bento-signal" aria-hidden="true"><i/><i/><i/><i/></span></>}
    </button>
    <div id="bento-menu" className="bento-menu" hidden={!open}>
-    {routes.map(([label,href])=><Link key={href} href={href} aria-current={isActive(pathname,href)?"page":undefined} onClick={()=>setOpenPath(null)}>{label}<ArrowRight size={14}/></Link>)}
-    <a href={DATA.contact.social.email.url} onClick={()=>setOpenPath(null)}>Contact<Mail size={14}/></a>
-    <a href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer" onClick={()=>setOpenPath(null)}>GitHub<ArrowUpRight size={14}/></a>
+    <button type="button" className="island-theme-control" aria-label={dark?"Menu: switch to light mode":"Menu: switch to dark mode"} onClick={()=>setTheme(dark?"light":"dark")}>{dark?<Moon size={20}/>:<Sun size={20}/>}</button>
+    <div className="island-shortcuts">
+     <a href={DATA.contact.social.email.url} onClick={()=>setOpenPath(null)}><Mail size={18}/>Email</a>
+     <Link href="/resume" onClick={()=>setOpenPath(null)}><FileText size={18}/>Résumé</Link>
+     <a href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer" onClick={()=>setOpenPath(null)}><DATA.contact.social.GitHub.icon className="size-[18px]"/>GitHub</a>
+    </div>
+    <div className="island-route-grid">
+     {routes.map(([label,href,accessible])=><Link key={href} href={href} aria-label={accessible} aria-current={isActive(pathname,href)?"page":undefined} onClick={()=>setOpenPath(null)}>{label}<ArrowUpRight size={15}/></Link>)}
+     <a href={DATA.contact.social.email.url} onClick={()=>setOpenPath(null)}>Contact<ArrowUpRight size={15}/></a>
+    </div>
    </div>
   </nav>
  </header>;
