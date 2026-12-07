@@ -23,7 +23,7 @@ body:has(.bento-home) .portfolio-original-navigation { display: none; }
 .bento-home a { text-decoration:none; color:inherit; }
 .bento-home button { cursor:pointer; color:inherit; }
 .bento-home :focus-visible {outline:2px solid #00ae80;outline-offset:-3px;}
-.bento-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); grid-template-areas:"intro intro" "photo status" "photo theme" "photo works" "hello about" "journal journal" "resources tools"; grid-template-rows:clamp(320px,calc(100vw - 4px),420px) 54px 104px 118px 128px 184px 172px; }
+.bento-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); grid-template-areas:"intro intro" "photo status" "photo theme" "photo works" "hello about" "journal journal" "resources tools"; grid-template-rows:clamp(230px,min(calc(79vw - 13px),calc(100svh - 360px)),350px) 54px 104px 118px 128px 184px 172px; }
 .bento-tile { position:relative; min-width:0; min-height:0; overflow:hidden; padding:12px; border-radius:16px; background:radial-gradient(ellipse at 0 0,rgba(255,255,255,.16),transparent 55%),var(--tile); color:var(--ink); }
 .bento-intro {grid-area:intro;display:flex;flex-direction:column;justify-content:space-between;}
 .bento-intro-top {display:flex;justify-content:space-between;align-items:flex-start;}

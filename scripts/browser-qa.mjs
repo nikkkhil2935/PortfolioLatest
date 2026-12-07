@@ -38,6 +38,22 @@ try{
   assert.deepEqual(errors,[]);
   await context.close();
  }
+ // Verify the portrait is visible on the initial mobile screen, including short browser viewports.
+ for(const viewport of [{width:320,height:568},{width:390,height:660},{width:430,height:740}]){
+  const context=await browser.newContext({viewport,reducedMotion:"reduce"});
+  const page=await context.newPage();
+  await page.goto("http://localhost:3000/");
+  const layout=await page.evaluate(()=>{
+   const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+   const intro=rect(".bento-intro"), photo=rect(".bento-photo"), island=rect(".bento-island");
+   return {introHeight:intro.height,introWidth:intro.width,introBottom:intro.bottom,photoTop:photo.top,photoHeight:photo.height,photoBottom:photo.bottom,islandTop:island.top,headlineBottom:rect(".bento-headline").bottom,socialBottom:rect(".bento-socials").bottom,topContentBottom:rect(".bento-intro-top").bottom,headlineTop:rect(".bento-headline").top};
+  });
+  assert.ok(layout.introHeight<=layout.introWidth*.82, "Mobile intro should be compact");
+  assert.ok(layout.headlineTop>=layout.topContentBottom && layout.headlineBottom<=layout.socialBottom && layout.socialBottom<=layout.introBottom, "Intro content should not overlap or clip");
+  assert.ok(layout.photoTop<=layout.introBottom+9,"Portrait immediately follows intro");
+  assert.ok(Math.min(layout.photoBottom,layout.islandTop)-layout.photoTop>=layout.photoHeight*.8,"At least 80% of portrait should appear before floating navigation");
+  await context.close();
+ }
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const p=await c.newPage();
  await p.goto("http://localhost:3000/");assert.equal(await p.locator(".bento-tile").count(),10);
  assert.ok(await p.locator(".bento-intro h1").evaluate(e=>getComputedStyle(e).visibility!=="hidden"&&e.getBoundingClientRect().height>0));await c.close();
