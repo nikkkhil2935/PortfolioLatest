@@ -1,6 +1,5 @@
 import { DATA } from "@/data/resume";
 import BentoPortfolio from "@/components/bento-portfolio";
-import "./bento-portfolio.css";
 
 export const metadata = { alternates: { canonical: "/" } };
 

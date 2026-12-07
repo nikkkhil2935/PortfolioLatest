@@ -5,6 +5,13 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
+  async redirects() {
+    return [
+      { source: "/works", destination: "/projects", permanent: true },
+      { source: "/about", destination: "/story", permanent: true },
+      { source: "/blog", destination: "/content", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

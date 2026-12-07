@@ -7,7 +7,7 @@ import { ChevronRight } from "lucide-react";
 
 export async function generateMetadata({searchParams}:{searchParams:Promise<{page?:string}>}):Promise<Metadata>{
  const {page}=await searchParams; const current=normalizePage(page,Math.ceil(allPosts.length/5));
- return {alternates:{canonical:current===1?"/blog":`/blog?page=${current}`},
+ return {alternates:{canonical:current===1?"/content":`/content?page=${current}`},
   title: "Blog",
   description: "Thoughts on software development, life, and more.",
   openGraph: {
@@ -103,7 +103,7 @@ export default async function BlogPage({
                 <div className="flex gap-2 sm:justify-end">
                   {pagination.hasPreviousPage ? (
                     <Link
-                      href={`/blog?page=${pagination.page - 1}`}
+                      href={`/content?page=${pagination.page - 1}`}
                       className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       Previous
@@ -115,7 +115,7 @@ export default async function BlogPage({
                   )}
                   {pagination.hasNextPage ? (
                     <Link
-                      href={`/blog?page=${pagination.page + 1}`}
+                      href={`/content?page=${pagination.page + 1}`}
                       className="h-8 w-fit px-2 flex items-center justify-center text-sm border border-border rounded-lg hover:bg-accent/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       Next
