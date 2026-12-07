@@ -21,7 +21,7 @@ try{
    const portrait=page.locator(selector);
    await portrait.evaluate(img=>img.decode());
    const photo=await portrait.evaluate(img=>({source:new URL(img.currentSrc).pathname,width:img.naturalWidth,height:img.naturalHeight,filter:getComputedStyle(img).filter,fit:getComputedStyle(img).objectFit,opacity:getComputedStyle(img).opacity}));
-   assert.deepEqual(photo,{source:"/me.png",width:768,height:1344,filter:"none",fit:"cover",opacity:"1"},selector);
+   assert.deepEqual(photo,{source:"/me.png",width:768,height:1344,filter:"brightness(0.94)",fit:"cover",opacity:"1"},selector);
   }
   assert.equal(await page.locator(".bento-photo").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
   await page.getByRole("button",{name:"Open portfolio menu"}).click();
@@ -35,7 +35,7 @@ try{
   await page.getByRole("button",{name:"Switch to dark mode"}).click();
   assert.equal(await page.locator(".bento-home").getAttribute("data-mode"),"dark");
   for(const selector of [".bento-portrait",".bento-island-avatar"]){
-   assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).filter),"none",selector+" dark mode");
+   assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).filter),"brightness(0.84)",selector+" dark mode");
   }
   await page.locator(".bento-works").click();
   await page.waitForURL("**/projects");
@@ -66,11 +66,20 @@ try{
   assert.ok(Math.min(layout.photoBottom,layout.islandTop)-layout.photoTop>=layout.photoHeight*.8,"At least 80% of portrait should appear before floating navigation");
   await context.close();
  }
- for(const [viewport,expectedColumns,expectedRows] of [[{width:768,height:1024},4,6],[{width:1440,height:900},5,6],[{width:1920,height:900},6,4]]){
+ for(const [viewport,expectedColumns,expectedRows] of [[{width:768,height:1024},4,6],[{width:1024,height:768},5,6],[{width:1440,height:900},5,6],[{width:1920,height:900},6,4]]){
   const context=await browser.newContext({viewport,reducedMotion:"reduce"});
   const page=await context.newPage();await page.goto("http://localhost:3000/");
   const grid=await page.locator(".bento-grid").evaluate(e=>{const c=getComputedStyle(e);return {columns:c.gridTemplateColumns.split(" ").length,rows:c.gridTemplateRows.split(" ").length,overflow:document.documentElement.scrollWidth>innerWidth+1};});
   assert.deepEqual(grid,{columns:expectedColumns,rows:expectedRows,overflow:false},"Responsive grid "+viewport.width);
+  const clearance=await page.evaluate(()=>{
+   const island=document.querySelector(".bento-island").getBoundingClientRect();
+   const tiles=[...document.querySelectorAll(".bento-tile")].map(el=>el.getBoundingClientRect());
+   return Math.min(...tiles.map(rect=>rect.top))-island.bottom;
+  });
+  assert.ok(clearance>=8,`Desktop/tablet navigation must not cover cards (${viewport.width}px, clearance ${clearance}px)`);
+  await page.getByRole("button",{name:"Switch to dark mode"}).click();
+  assert.equal(await page.locator(".bento-portrait").evaluate(e=>getComputedStyle(e).filter),"brightness(0.84)");
+  assert.equal(await page.locator(".bento-photo").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
   await context.close();
  }
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const p=await c.newPage();

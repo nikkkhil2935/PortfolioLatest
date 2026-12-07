@@ -47,7 +47,8 @@ body.portfolio-root { background: oklch(.12 0 0); }
 .bento-social {display:flex;align-items:center;justify-content:center;border:1px solid var(--edge);border-radius:50%;background:var(--chip);width:clamp(32px,calc(1vw + 22px),46px);height:clamp(32px,calc(1vw + 22px),46px);box-shadow:inset 0 1px 1px #ffffff25;transition:transform .25s,background .25s,box-shadow .25s;}
 .bento-social:hover {transform:translateY(-2px);background:rgba(255,255,255,.5);}
 .bento-photo {grid-area:photo;padding:0;background:#dbeaf2;box-shadow:none;}
-.bento-portrait {object-fit:cover;object-position:50% 32%;filter:none;}
+.bento-portrait {object-fit:cover;object-position:50% 32%;filter:brightness(.94);}
+.bento-home[data-mode=dark] .bento-portrait {filter:brightness(.84);}
 .bento-status {grid-area:status;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px;overflow:visible;z-index:2;}
 .bento-label {font-family:var(--font-mono),monospace;font-size:11px;line-height:13px;letter-spacing:.045em;color:var(--subtle);margin:0;}
 .bento-status-text {display:flex;align-items:center;gap:6px;font-family:var(--font-mono),monospace;font-size:11px;margin:5px 0 0;letter-spacing:.025em;}
@@ -97,7 +98,8 @@ body.portfolio-root { background: oklch(.12 0 0); }
 .bento-island-wrap {position:fixed;inset-inline:0;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:center;pointer-events:none;}
 .bento-island {position:relative;pointer-events:auto;border-radius:999px;background:#000;color:#fff;box-shadow:0 14px 44px -10px #0009,inset 0 0 0 1px #ffffff1f;}
 .bento-island-button {border:0;background:none;color:#fff!important;display:flex;align-items:center;gap:10px;height:44px;min-width:229px;justify-content:space-between;padding:6px 16px 6px 6px;font-size:15px;white-space:nowrap;cursor:pointer;}
-.bento-island-avatar {border-radius:50%;object-fit:cover;filter:none;}
+.bento-island-avatar {border-radius:50%;object-fit:cover;filter:brightness(.94);}
+.dark .bento-island-avatar {filter:brightness(.84);}
 .bento-island .bento-dot-font{letter-spacing:.035em;}
 .bento-island :focus-visible{outline:2px solid #00ae80;outline-offset:-3px;}
 .bento-island a{text-decoration:none;}
@@ -120,10 +122,11 @@ body.portfolio-root { background: oklch(.12 0 0); }
 /* Responsive grid reconstructed from public layout measurements.
    Mobile remains compact per the portfolio owner's earlier request. */
 @media(min-width:640px) {
- .bento-home {padding:10px;--gap:10px;}
+ /* Reserve a dedicated 44px island plus 14px top and 10px bottom clearance. */
+ .bento-home {padding:68px 10px 10px;--gap:10px;}
  .bento-island-wrap {top:14px;bottom:auto;}
  .bento-menu {top:calc(100% + 8px);bottom:auto;transform-origin:center top;}
- .bento-grid {min-height:calc(100svh - 20px);}
+ .bento-grid {min-height:calc(100svh - 78px);}
  .bento-tile {padding:clamp(12px,min(calc(.9vw + 8px),2.4svh),30px);}
  .bento-photo {padding:0;}
  .bento-date strong {font-size:clamp(20px,calc(1.2vw + 10px),38px);line-height:1.25;}
@@ -157,15 +160,15 @@ body.portfolio-root { background: oklch(.12 0 0); }
  }
 }
 @media(min-width:1800px) {
- .bento-home{padding:14px;--gap:14px;}
- .bento-grid{min-height:calc(100svh - 28px);}
+ .bento-home{padding:72px 14px 14px;--gap:14px;}
+ .bento-grid{min-height:calc(100svh - 86px);}
 }
 @media(prefers-reduced-motion:reduce) {.bento-home *, .bento-home *::before,.bento-home *::after,.bento-island *, .portfolio-original-shell>main {animation:none!important;transition:none!important;}}
 
 .bento-island-avatar {width:32px;height:32px;flex:0 0 32px;object-position:center 35%;}
 .bento-emoji {display:inline-block;font-family:system-ui,sans-serif;background:none;-webkit-text-fill-color:initial;}
 
-/* Keep the original portrait entirely photographic. */
+/* Preserve the original image, with uniform exposure correction only. No gradient or grayscale. */
 .bento-photo{background-image:none;}
 .bento-status .bento-arrow{color:var(--ink);}
 .bento-home[data-mode=dark] .bento-tile:not(.bento-photo):not(.bento-theme){background-image:radial-gradient(ellipse at 0 0,#ffffff0b,transparent 45%);}
