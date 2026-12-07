@@ -21,11 +21,13 @@ try{
    const portrait=page.locator(selector);
    await portrait.evaluate(img=>img.decode());
    const photo=await portrait.evaluate(img=>({source:new URL(img.currentSrc).pathname,width:img.naturalWidth,height:img.naturalHeight,filter:getComputedStyle(img).filter,fit:getComputedStyle(img).objectFit,opacity:getComputedStyle(img).opacity}));
-   assert.deepEqual(photo,{source:"/me.png",width:768,height:1344,filter:"brightness(0.94)",fit:"cover",opacity:"1"},selector);
+   assert.deepEqual(photo,{source:"/me.png",width:768,height:1344,filter:selector===".bento-portrait"?"brightness(0.94) saturate(0.92)":"brightness(0.94)",fit:"cover",opacity:"1"},selector);
   }
   assert.equal(await page.locator(".bento-photo").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
   await page.getByRole("button",{name:"Open portfolio menu"}).click();
-  assert.equal(await page.getByRole("navigation").getByRole("link",{name:"Works",exact:true}).count(),1);
+  assert.equal(await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Works",exact:true}).count(),1);
+  assert.equal(await page.locator(".island-shortcuts a").count(),3);
+  assert.equal(await page.locator(".island-route-grid a").count(),6);
   await page.keyboard.press("Escape");
   assert.equal(await page.getByRole("button",{name:"Open portfolio menu"}).getAttribute("aria-expanded"),"false");
   assert.equal(await page.locator(".bento-status a").getAttribute("href"),"mailto:nikhilpatil29032005@gmail.com");
@@ -35,10 +37,14 @@ try{
   await page.getByRole("button",{name:"Switch to dark mode"}).click();
   assert.equal(await page.locator(".bento-home").getAttribute("data-mode"),"dark");
   for(const selector of [".bento-portrait",".bento-island-avatar"]){
-   assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).filter),"brightness(0.84)",selector+" dark mode");
+   assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).filter),selector===".bento-portrait"?"brightness(0.84) saturate(0.92)":"brightness(0.84)",selector+" dark mode");
   }
   await page.locator(".bento-works").click();
   await page.waitForURL("**/projects");
+  assert.ok(await page.locator(".archive-project").count()>0);
+  assert.equal(await page.locator(".archive-index-links a").count(),await page.locator(".archive-project").count());
+  assert.equal(await page.locator(".archive-footer").count(),1);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Project archive must not overflow");
   assert.ok(await page.locator("html").evaluate(e=>e.classList.contains("dark")),"Theme persists across routes");
   await page.getByRole("button",{name:"Open portfolio menu"}).click();
   assert.equal(await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Works",exact:true}).getAttribute("aria-current"),"page");
@@ -76,9 +82,11 @@ try{
    const tiles=[...document.querySelectorAll(".bento-tile")].map(el=>el.getBoundingClientRect());
    return Math.min(...tiles.map(rect=>rect.top))-island.bottom;
   });
+  const portrait=await page.locator(".bento-portrait").evaluate(e=>{const r=e.getBoundingClientRect();return r.width/r.height;});
+  assert.ok(portrait<=1.081,"Landscape portrait must not over-crop the face");
   assert.ok(clearance>=8,`Desktop/tablet navigation must not cover cards (${viewport.width}px, clearance ${clearance}px)`);
   await page.getByRole("button",{name:"Switch to dark mode"}).click();
-  assert.equal(await page.locator(".bento-portrait").evaluate(e=>getComputedStyle(e).filter),"brightness(0.84)");
+  assert.equal(await page.locator(".bento-portrait").evaluate(e=>getComputedStyle(e).filter),"brightness(0.84) saturate(0.92)");
   assert.equal(await page.locator(".bento-photo").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
   await context.close();
  }
