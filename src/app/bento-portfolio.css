@@ -36,8 +36,8 @@ body:has(.bento-home) .portfolio-original-navigation { display: none; }
 .bento-socials {display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:18px 0 0;padding:0;}
 .bento-social {display:flex;align-items:center;justify-content:center;border:1px solid var(--edge);border-radius:50%;background:var(--chip);width:32px;height:32px;transition:transform .2s,background .2s;}
 .bento-social:hover {transform:translateY(-2px);background:rgba(255,255,255,.5);}
-.bento-photo {grid-area:photo;padding:0;background:radial-gradient(circle,#777 1px,transparent 1px),#a5a5a5;background-size:8px 8px;}
-.bento-portrait {object-fit:cover;object-position:50% 22%;filter:grayscale(1);}
+.bento-photo {grid-area:photo;padding:0;background:#dbeaf2;}
+.bento-portrait {object-fit:cover;object-position:50% 32%;filter:none;}
 .bento-status {grid-area:status;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px;overflow:visible;z-index:2;}
 .bento-label {font-family:var(--font-mono),monospace;font-size:11px;line-height:13px;letter-spacing:.045em;color:var(--subtle);margin:0;}
 .bento-status-text {display:flex;align-items:center;gap:6px;font-family:var(--font-mono),monospace;font-size:11px;margin:5px 0 0;letter-spacing:.025em;}
@@ -78,7 +78,7 @@ body:has(.bento-home) .portfolio-original-navigation { display: none; }
 .bento-island-wrap {position:fixed;inset-inline:0;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:center;pointer-events:none;}
 .bento-island {position:relative;pointer-events:auto;border-radius:999px;background:#000;color:#fff;box-shadow:0 14px 44px -10px #0009,inset 0 0 0 1px #ffffff1f;}
 .bento-island-button {border:0;background:none;color:#fff!important;display:flex;align-items:center;gap:10px;height:44px;padding:6px 16px 6px 6px;font-size:15px;white-space:nowrap;}
-.bento-island-avatar {border-radius:50%;object-fit:cover;filter:grayscale(1);}
+.bento-island-avatar {border-radius:50%;object-fit:cover;filter:none;}
 .bento-island-divider {width:1px;height:19px;background:#333;}
 .bento-island-clock {font:11px var(--font-mono),monospace;color:#aaa;}
 .bento-signal {display:flex;align-items:flex-end;gap:2px;height:12px;}
@@ -113,5 +113,5 @@ body:has(.bento-home) .portfolio-original-navigation { display: none; }
 }
 @media(prefers-reduced-motion:reduce) {.bento-home *, .bento-home *::before,.bento-home *::after {animation:none!important;transition:none!important;}}
 
-.bento-island-avatar {width:32px;height:32px;flex:0 0 32px;object-position:center 28%;}
+.bento-island-avatar {width:32px;height:32px;flex:0 0 32px;object-position:center 35%;}
 .bento-emoji {display:inline-block;background:none;-webkit-text-fill-color:initial;}
