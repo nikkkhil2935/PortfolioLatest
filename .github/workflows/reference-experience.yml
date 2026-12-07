@@ -1,7 +1,7 @@
 name: Reference experience audit (REA)
 on:
   push:
-    branches: [feat/reference-experience-parity]
+    branches: [feat/reference-experience-parity, fix/reference-card-layout-menu]
     paths:
       - '.github/workflows/reference-experience.yml'
       - 'scripts/reference-experience.mjs'
