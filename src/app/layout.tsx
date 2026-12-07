@@ -1,14 +1,14 @@
-import Navbar from "@/components/navbar";
+import PortfolioIsland from "@/components/portfolio-island";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Geist_Mono, Doto } from "next/font/google";
 import "./globals.css";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
+import "./bento-portfolio.css";
 
-const geist = Geist({
+const sans = DM_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
   weight: "variable",
@@ -19,6 +19,8 @@ const geistMono = Geist_Mono({
   weight: "variable",
   variable: "--font-mono",
 });
+
+const dot = Doto({subsets:["latin"],weight:"variable",variable:"--font-dot"});
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -62,29 +64,17 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased relative",
-          geist.variable,
-          geistMono.variable
+          "portfolio-root min-h-screen bg-background font-sans antialiased relative",
+          sans.variable,
+          geistMono.variable,
+          dot.variable
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="dark">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="portfolio-theme">
           <TooltipProvider delayDuration={0}>
             <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:p-4">Skip to content</a>
-            <div aria-hidden="true" className="portfolio-original-decoration pointer-events-none absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">
-              <FlickeringGrid
-                className="h-full w-full"
-                squareSize={2}
-                gridGap={2}
-                style={{
-                  maskImage: "linear-gradient(to bottom, black, transparent)",
-                  WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-                }}
-              />
-            </div>
-            <div className="portfolio-original-shell relative z-10 max-w-2xl mx-auto py-12 pb-24 sm:py-24 px-6">
-              {children}
-            </div>
-            <div className="portfolio-original-navigation"><Navbar /></div>
+            <PortfolioIsland />
+            <div className="portfolio-original-shell relative z-10">{children}</div>
           </TooltipProvider>
         </ThemeProvider>
       </body>

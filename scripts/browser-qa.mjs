@@ -10,7 +10,7 @@ try{
   const context=await browser.newContext({viewport,reducedMotion:"reduce"});
   const page=await context.newPage();
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/works","/about","/resources","/blog","/resume","/work/text-to-handwriting","/work/kubeguard"]){
+  for(const path of ["/","/projects","/story","/resources","/content","/resume","/work/text-to-handwriting","/work/kubeguard","/blog/typescript-best-practices"]){
    const r=await page.goto("http://localhost:3000"+path);
    assert.equal(r?.status(),200,path);assert.equal(await page.locator("h1").count(),1,path);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+" horizontal overflow");
@@ -26,12 +26,24 @@ try{
   assert.equal(await page.locator(".bento-photo").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
   await page.getByRole("button",{name:"Open portfolio menu"}).click();
   assert.equal(await page.getByRole("navigation").getByRole("link",{name:"Works",exact:true}).count(),1);
-  await page.getByRole("button",{name:"Close menu"}).click();
+  await page.keyboard.press("Escape");
+  assert.equal(await page.getByRole("button",{name:"Open portfolio menu"}).getAttribute("aria-expanded"),"false");
+  assert.equal(await page.locator(".bento-status a").getAttribute("href"),"mailto:nikhilpatil29032005@gmail.com");
+  assert.equal(await page.locator(".bento-works").getAttribute("href"),"/projects");
+  assert.equal(await page.locator(".bento-about").getAttribute("href"),"/story");
+  assert.equal(await page.locator(".bento-journal").getAttribute("href"),"/content");
   await page.getByRole("button",{name:"Switch to dark mode"}).click();
   assert.equal(await page.locator(".bento-home").getAttribute("data-mode"),"dark");
   for(const selector of [".bento-portrait",".bento-island-avatar"]){
    assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).filter),"none",selector+" dark mode");
   }
+  await page.locator(".bento-works").click();
+  await page.waitForURL("**/projects");
+  assert.ok(await page.locator("html").evaluate(e=>e.classList.contains("dark")),"Theme persists across routes");
+  await page.getByRole("button",{name:"Open portfolio menu"}).click();
+  assert.equal(await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Works",exact:true}).getAttribute("aria-current"),"page");
+  await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Home",exact:true}).click();
+  await page.waitForURL("http://localhost:3000/");
   await page.getByRole("button",{name:"Switch to light mode"}).click();
   const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
   assert.deepEqual(result.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),[]);
@@ -54,8 +66,16 @@ try{
   assert.ok(Math.min(layout.photoBottom,layout.islandTop)-layout.photoTop>=layout.photoHeight*.8,"At least 80% of portrait should appear before floating navigation");
   await context.close();
  }
+ for(const [viewport,expectedColumns,expectedRows] of [[{width:768,height:1024},4,6],[{width:1440,height:900},5,6],[{width:1920,height:900},6,4]]){
+  const context=await browser.newContext({viewport,reducedMotion:"reduce"});
+  const page=await context.newPage();await page.goto("http://localhost:3000/");
+  const grid=await page.locator(".bento-grid").evaluate(e=>{const c=getComputedStyle(e);return {columns:c.gridTemplateColumns.split(" ").length,rows:c.gridTemplateRows.split(" ").length,overflow:document.documentElement.scrollWidth>innerWidth+1};});
+  assert.deepEqual(grid,{columns:expectedColumns,rows:expectedRows,overflow:false},"Responsive grid "+viewport.width);
+  await context.close();
+ }
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const p=await c.newPage();
  await p.goto("http://localhost:3000/");assert.equal(await p.locator(".bento-tile").count(),10);
  assert.ok(await p.locator(".bento-intro h1").evaluate(e=>getComputedStyle(e).visibility!=="hidden"&&e.getBoundingClientRect().height>0));await c.close();
+ for(const [oldPath,newPath] of [["/works","/projects"],["/about","/story"],["/blog?page=2","/content?page=2"]]){const response=await fetch("http://localhost:3000"+oldPath,{redirect:"manual"});assert.equal(response.status,308);const redirected=new URL(response.headers.get("location"),"http://localhost:3000");assert.equal(redirected.pathname+redirected.search,newPath);}
  for(const path of ["/robots.txt","/sitemap.xml"])assert.equal((await fetch("http://localhost:3000"+path)).status,200);
 }finally{await browser.close();}

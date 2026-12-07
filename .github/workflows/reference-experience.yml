@@ -1,0 +1,36 @@
+name: Reference experience audit (REA)
+on:
+  push:
+    branches: [feat/reference-experience-parity]
+    paths:
+      - '.github/workflows/reference-experience.yml'
+      - 'scripts/reference-experience.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Prepare isolated browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/reference-tools" --no-audit --no-fund playwright@1.56.1
+          google-chrome --headless=new --no-sandbox --disable-dev-shm-usage --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 --user-data-dir="$RUNNER_TEMP/reference-browser" about:blank > "$RUNNER_TEMP/reference-chrome.log" 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:9222/json/version && break; sleep 1; done
+      - name: Inspect rendered pages and interactions
+        env:
+          REFERENCE_TOOLS: ${{ runner.temp }}/reference-tools
+        run: node scripts/reference-experience.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reference-experience-evidence
+          path: reference-experience/
+          retention-days: 7

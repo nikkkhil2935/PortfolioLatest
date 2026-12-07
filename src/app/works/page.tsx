@@ -5,7 +5,7 @@ import { projectGroups } from "@/data/profile-details";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
-export const metadata: Metadata = {title:"Works",alternates:{canonical:"/works"}};
+export const metadata: Metadata = {title:"Works",alternates:{canonical:"/projects"}};
 const groupedTitles = new Set<string>(projectGroups.flatMap(g=>[...g.titles]));
 const groups = [...projectGroups.map(g=>({name:g.name,items:projects.filter(p=>(g.titles as readonly string[]).includes(p.title))})),{name:"More projects",items:projects.filter(p=>!groupedTitles.has(p.title))}].filter(g=>g.items.length);
 

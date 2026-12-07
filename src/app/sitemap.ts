@@ -3,5 +3,5 @@ import { DATA } from "@/data/resume";
 import { projects } from "@/lib/projects";
 import { allPosts } from "content-collections";
 export default function sitemap():MetadataRoute.Sitemap {
- return ["/","/resume","/blog","/works","/about","/resources",...projects.map(p=>"/work/"+p.slug),...allPosts.map(p=>"/blog/"+p._meta.path.replace(/\.mdx$/,""))].map(path=>({url:new URL(path,DATA.url).toString()}));
+ return ["/","/resume","/content","/projects","/story","/resources",...projects.map(p=>"/work/"+p.slug),...allPosts.map(p=>"/blog/"+p._meta.path.replace(/\.mdx$/,""))].map(path=>({url:new URL(path,DATA.url).toString()}));
 }
