@@ -17,11 +17,21 @@ try{
   }
   await page.goto("http://localhost:3000/");
   assert.equal(await page.locator(".bento-tile").count(),10);
+  for(const selector of [".bento-portrait",".bento-island-avatar"]){
+   const portrait=page.locator(selector);
+   await portrait.evaluate(img=>img.decode());
+   const photo=await portrait.evaluate(img=>({source:new URL(img.currentSrc).pathname,width:img.naturalWidth,height:img.naturalHeight,filter:getComputedStyle(img).filter,fit:getComputedStyle(img).objectFit,opacity:getComputedStyle(img).opacity}));
+   assert.deepEqual(photo,{source:"/me.png",width:768,height:1344,filter:"none",fit:"cover",opacity:"1"},selector);
+  }
+  assert.equal(await page.locator(".bento-photo").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
   await page.getByRole("button",{name:"Open portfolio menu"}).click();
   assert.equal(await page.getByRole("navigation").getByRole("link",{name:"Works",exact:true}).count(),1);
   await page.getByRole("button",{name:"Close menu"}).click();
   await page.getByRole("button",{name:"Switch to dark mode"}).click();
   assert.equal(await page.locator(".bento-home").getAttribute("data-mode"),"dark");
+  for(const selector of [".bento-portrait",".bento-island-avatar"]){
+   assert.equal(await page.locator(selector).evaluate(e=>getComputedStyle(e).filter),"none",selector+" dark mode");
+  }
   await page.getByRole("button",{name:"Switch to light mode"}).click();
   const result=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa"]).analyze();
   assert.deepEqual(result.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),[]);
