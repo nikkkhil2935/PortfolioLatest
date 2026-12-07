@@ -66,6 +66,13 @@ try{
   assert.ok(Math.min(layout.photoBottom,layout.islandTop)-layout.photoTop>=layout.photoHeight*.8,"At least 80% of portrait should appear before floating navigation");
   await context.close();
  }
+ for(const [viewport,expectedColumns,expectedRows] of [[{width:768,height:1024},4,6],[{width:1440,height:900},5,6],[{width:1920,height:900},6,4]]){
+  const context=await browser.newContext({viewport,reducedMotion:"reduce"});
+  const page=await context.newPage();await page.goto("http://localhost:3000/");
+  const grid=await page.locator(".bento-grid").evaluate(e=>{const c=getComputedStyle(e);return {columns:c.gridTemplateColumns.split(" ").length,rows:c.gridTemplateRows.split(" ").length,overflow:document.documentElement.scrollWidth>innerWidth+1};});
+  assert.deepEqual(grid,{columns:expectedColumns,rows:expectedRows,overflow:false},"Responsive grid "+viewport.width);
+  await context.close();
+ }
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const p=await c.newPage();
  await p.goto("http://localhost:3000/");assert.equal(await p.locator(".bento-tile").count(),10);
  assert.ok(await p.locator(".bento-intro h1").evaluate(e=>getComputedStyle(e).visibility!=="hidden"&&e.getBoundingClientRect().height>0));await c.close();
