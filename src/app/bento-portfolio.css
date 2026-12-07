@@ -318,3 +318,13 @@ body.portfolio-root { background: oklch(.12 0 0); }
 .journal-entry-title{font-size:clamp(20px,2.5vw,34px);line-height:1.25;letter-spacing:0;}
 @media(min-width:760px){.journal-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.resources-page .section-panel>div.grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.project-archive *, .project-archive *::before,.project-archive *::after{transition:none!important;animation:none!important;}}
+
+/* Live-reference audit: story chapters and a continuously moving skill rail. */
+.story-hero-grid .section-hero{min-height:clamp(330px,56svh,620px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;}
+.story-hero-grid .story-summary{margin-top:14px;}
+.story-index .archive-index-links{align-content:flex-start;}
+.story-page .section-panel{scroll-margin-top:80px;}
+.bento-about-scroll{display:block;min-width:0;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 92%,transparent);}
+.bento-about-unit{display:flex!important;align-items:center;gap:6px;padding-inline-end:6px;}
+.bento-about-unit .bento-about-chip{flex:none;overflow:visible;text-overflow:clip;}
+.bento-about-scroll .bento-ticker-track{animation-duration:28s;}

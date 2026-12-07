@@ -38,7 +38,8 @@ export default function PortfolioIsland(){
  const [openPath,setOpenPath]=useState<string|null>(null);
  const [hoverPath,setHoverPath]=useState<string|null>(null);
  const open=openPath===pathname||hoverPath===pathname;
- const close=()=>{setOpenPath(null);setHoverPath(null);};
+ const hoverSuppressed=useRef(false);
+ const close=()=>{hoverSuppressed.current=true;setOpenPath(null);setHoverPath(null);};
  const nav=useRef<HTMLElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
  useEffect(()=>{
@@ -48,7 +49,7 @@ export default function PortfolioIsland(){
   return ()=>document.removeEventListener("pointerdown",outside);
  },[open]);
  return <header className="bento-island-wrap">
-  <nav ref={nav} aria-label="Main navigation" className="bento-island" data-expanded={open} onPointerEnter={e=>{if(e.pointerType==="mouse"&&window.matchMedia("(hover: hover) and (pointer: fine)").matches)setHoverPath(pathname);}} onPointerLeave={()=>setHoverPath(null)} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close();trigger.current?.focus();}}}>
+  <nav ref={nav} aria-label="Main navigation" className="bento-island" data-expanded={open} onPointerEnter={e=>{if(!hoverSuppressed.current&&e.pointerType==="mouse"&&window.matchMedia("(hover: hover) and (pointer: fine)").matches)setHoverPath(pathname);}} onPointerLeave={()=>{hoverSuppressed.current=false;setHoverPath(null);}} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close();trigger.current?.focus();}}}>
    <button ref={trigger} type="button" className="bento-island-button" aria-expanded={open} aria-controls="bento-menu" aria-label={open?"Close menu":"Open portfolio menu"} onClick={()=>{if(openPath===pathname)close();else setOpenPath(pathname);}}>
     <Image src="/me.png" alt="" width={44} height={44} unoptimized className="bento-island-avatar"/>
     {open?<span className="island-profile-text"><span className="bento-dot-font">{DATA.name}</span><span className="island-profile-meta"><i/>Open to work · Vasai {time}</span></span>:<><span className="bento-dot-font">{section}</span><span className="bento-island-divider" aria-hidden="true"/><span className="bento-island-clock">{time}</span><span className="bento-signal" aria-hidden="true"><i/><i/><i/><i/></span></>}
