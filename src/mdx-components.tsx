@@ -8,6 +8,8 @@ type CodeProps = ComponentProps<"code"> & {
 
 export const mdxComponents = {
   MediaContainer,
+  // The article header owns the sole page-level H1.
+  h1: (props: ComponentProps<"h1">) => <h2 {...props} />,
   pre: (props: ComponentProps<"pre">) => <CodeBlock {...props} />,
   hr: (props: ComponentProps<"hr">) => (
     <div className="my-10 flex w-full items-center" {...props}>
