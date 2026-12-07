@@ -9,15 +9,15 @@ import { ChevronRight } from "lucide-react";
 export async function generateMetadata({searchParams}:{searchParams:Promise<{page?:string}>}):Promise<Metadata>{
  const {page}=await searchParams; const current=normalizePage(page,Math.ceil(allPosts.length/5));
  return {alternates:{canonical:current===1?"/content":`/content?page=${current}`},
-  title: "Blog",
+  title: "Journal",
   description: "Thoughts on software development, life, and more.",
   openGraph: {
-    title: "Blog",
+    title: "Journal",
     description: "Thoughts on software development, life, and more.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Blog",
+    title: "Journal",
     description: "Thoughts on software development, life, and more.",
   },
 };
@@ -51,7 +51,7 @@ export default async function BlogPage({
   return (
     <main id="main-content" className="project-archive portfolio-section-page journal-page">
       <BlurFade delay={BLUR_FADE_DELAY} className="archive-card section-hero">
-        <h1 className="text-2xl font-semibold tracking-tight mb-2">Blog <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">{sortedPosts.length} posts</span></h1>
+        <h1 className="text-2xl font-semibold tracking-tight mb-2">Journal <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">{sortedPosts.length} posts</span></h1>
         <p className="text-sm text-muted-foreground mb-8">
           My thoughts on software development, life, and more.
         </p>
@@ -135,7 +135,7 @@ export default async function BlogPage({
         <BlurFade delay={BLUR_FADE_DELAY * 2}>
           <div className="flex flex-col items-center justify-center py-12 px-4 border border-border rounded-xl">
             <p className="text-muted-foreground text-center">
-              No blog posts yet. Check back soon!
+              No journal posts yet. Check back soon!
             </p>
           </div>
         </BlurFade>

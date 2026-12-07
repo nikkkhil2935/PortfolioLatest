@@ -21,7 +21,7 @@ export function usePortfolioClock(){
     day:new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",weekday:"long"}).format(date),
   }:{time:"--:--",day:"India"};
 }
-const routes=[["Home","/","Home"],["Projects","/projects","Works"],["Content","/content","Journal"],["Story","/story","About"],["Resources","/resources","Resources"]];
+const routes=[["Home","/"],["Projects","/projects"],["Content","/content"],["Story","/story"],["Resources","/resources"]];
 const mountedSubscribe=()=>()=>{};
 const mountedClient=()=>true;
 const mountedServer=()=>false;
@@ -56,8 +56,8 @@ export default function PortfolioIsland(){
  return <header className="bento-island-wrap">
   <nav ref={nav} aria-label="Main navigation" className="bento-island" data-expanded={open} onPointerEnter={e=>{if(!hoverSuppressed.current&&e.pointerType==="mouse"&&window.matchMedia("(min-width: 640px) and (hover: hover) and (pointer: fine)").matches)setHoverPath(pathname);}} onPointerMove={e=>{if(!hoverSuppressed.current&&e.pointerType==="mouse"&&window.matchMedia("(min-width: 640px) and (hover: hover) and (pointer: fine)").matches)setHoverPath(pathname);}} onPointerLeave={()=>{hoverSuppressed.current=false;setHoverPath(null);}} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close();trigger.current?.focus();}}}>
    <div className="island-header">
-   <button ref={trigger} type="button" className="bento-island-button" aria-expanded={open} aria-controls="bento-menu" aria-label={open?"Close menu":"Open portfolio menu"} onClick={()=>{if(openPath===pathname)close();else setOpenPath(pathname);}}>
-    <Image src="/me.png" alt="" width={44} height={44} unoptimized className="bento-island-avatar"/>
+   <button ref={trigger} type="button" className="bento-island-button" aria-expanded={open} aria-controls="bento-menu" aria-label={openPath===pathname?"Close menu":open?"Keep menu open":"Open portfolio menu"} onClick={()=>{if(openPath===pathname)close();else setOpenPath(pathname);}}>
+    <Image src={dark?"/avatar-dark.webp":"/avatar-light.webp"} alt="" width={44} height={44} unoptimized className="bento-island-avatar"/>
     {open?<span className="island-profile-text"><span className="bento-dot-font">{DATA.name}</span><span className="island-profile-meta"><i/>Open to work · Vasai {time}</span></span>:<><span className="bento-dot-font">{section}</span><span className="bento-island-divider" aria-hidden="true"/><span className="bento-island-clock">{time}</span><span className="bento-signal" aria-hidden="true"><i/><i/><i/><i/></span></>}
    </button>
    {open&&<button type="button" className="island-theme-control" aria-label={dark?"Menu: switch to light mode":"Menu: switch to dark mode"} onClick={()=>setTheme(dark?"light":"dark")}>{dark?<Moon size={20}/>:<Sun size={20}/>}</button>}
@@ -69,7 +69,7 @@ export default function PortfolioIsland(){
      <a href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer" onClick={close}><DATA.contact.social.GitHub.icon className="size-[18px]"/>GitHub</a>
     </div>
     <div className="island-route-grid">
-     {routes.map(([label,href,accessible])=><Link key={href} href={href} aria-label={accessible} aria-current={isActive(pathname,href)?"page":undefined} onClick={close}>{label}<ArrowUpRight size={15}/></Link>)}
+     {routes.map(([label,href])=><Link key={href} href={href} aria-current={isActive(pathname,href)?"page":undefined} onClick={close}>{label}<ArrowUpRight size={15}/></Link>)}
      <a href={DATA.contact.social.email.url} onClick={close}>Contact<ArrowUpRight size={15}/></a>
     </div>
    </div>
