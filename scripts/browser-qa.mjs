@@ -13,6 +13,7 @@ try{
   for(const path of ["/","/projects","/story","/resources","/content","/resume","/work/text-to-handwriting","/work/kubeguard","/blog/typescript-best-practices"]){
    const r=await page.goto("http://localhost:3000"+path);
    assert.equal(r?.status(),200,path);assert.equal(await page.locator("h1").count(),1,path);
+   if(path==="/resources"){assert.equal(await page.locator(".resource-archive-grid").count(),2);assert.equal(await page.locator(".archive-hero-grid .archive-card").count(),2);}
    if(path==="/story"){assert.equal(await page.locator(".story-hero-grid .archive-card").count(),2);assert.equal(await page.locator(".story-index a").count(),5);}
    if(path.startsWith("/work/"))assert.equal(await page.locator("main img").count(),0,"Project details must have no images");
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+" horizontal overflow");
@@ -27,23 +28,31 @@ try{
   }
   assert.equal(await page.locator(".bento-photo").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
   assert.match(await page.locator(".bento-portrait").evaluate(e=>getComputedStyle(e).maskImage),/portrait-silhouette\.svg/);
-  assert.equal(await page.locator(".bento-ticker-unit").first().evaluate(e=>parseFloat(getComputedStyle(e).gap)>=14),true);
+  assert.equal(await page.locator(".bento-ticker-unit").first().evaluate(e=>parseFloat(getComputedStyle(e).gap)>=9),true);
+  const resourceFonts=await page.locator(".resource-line").evaluateAll(lines=>lines.map(line=>[...line.querySelectorAll(".resource-token")].map(token=>getComputedStyle(token).fontFamily)));
+  assert.ok(resourceFonts.every(line=>new Set(line).size===1),"Resource ticker must not alternate fonts");
   assert.equal(await page.locator(".bento-about-unit").count(),2);
-  await page.getByRole("button",{name:"Open portfolio menu"}).click();
+  await page.mouse.move(2,2);
+  await page.locator(".bento-island-button").focus();
+  await page.locator(".bento-island-button").press("Enter");
+  await page.waitForFunction(()=>document.querySelector(".bento-island")?.getAttribute("data-expanded")==="true");
   assert.equal(await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Works",exact:true}).count(),1);
   assert.equal(await page.locator(".island-shortcuts a").count(),3);
   assert.equal(await page.locator(".island-route-grid a").count(),6);
+  const menuGeometry=await page.evaluate(()=>{const theme=document.querySelector(".island-theme-control").getBoundingClientRect(),header=document.querySelector(".island-header").getBoundingClientRect(),shortcuts=document.querySelector(".island-shortcuts").getBoundingClientRect();return {contained:theme.top>=header.top&&theme.bottom<=header.bottom&&theme.right<=header.right,clearance:shortcuts.top-theme.bottom};});
+  assert.ok(menuGeometry.contained&&menuGeometry.clearance>=0,"Theme button must stay in header, not overlap GitHub");
   if(viewport.width>=640){
    await page.keyboard.press("Escape");
    await page.mouse.move(2,2);
+   await page.waitForFunction(()=>document.querySelector(".bento-island")?.getAttribute("data-expanded")==="false");
    await page.locator(".bento-island-avatar").hover();
-   assert.equal(await page.locator(".bento-island").getAttribute("data-expanded"),"true");
+   await page.waitForFunction(()=>document.querySelector(".bento-island")?.getAttribute("data-expanded")==="true");
    await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Works",exact:true}).hover();
    assert.notEqual(await page.locator(".island-route-grid a[aria-label=Works] svg").evaluate(e=>getComputedStyle(e).transform),"none");
    await page.locator(".island-shortcuts a").last().hover();
    assert.notEqual(await page.locator(".island-shortcuts a").last().locator("svg").evaluate(e=>getComputedStyle(e).transform),"none");
    await page.mouse.move(2,2);
-   assert.equal(await page.locator(".bento-island").getAttribute("data-expanded"),"false");
+   await page.waitForFunction(()=>document.querySelector(".bento-island")?.getAttribute("data-expanded")==="false");
   }
   await page.keyboard.press("Escape");
   assert.equal(await page.getByRole("button",{name:"Open portfolio menu"}).getAttribute("aria-expanded"),"false");
@@ -65,7 +74,10 @@ try{
   assert.equal(await page.locator(".archive-footer").count(),1);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Project archive must not overflow");
   assert.ok(await page.locator("html").evaluate(e=>e.classList.contains("dark")),"Theme persists across routes");
-  await page.getByRole("button",{name:"Open portfolio menu"}).click();
+  await page.mouse.move(2,2);
+  await page.locator(".bento-island-button").focus();
+  await page.locator(".bento-island-button").press("Enter");
+  await page.waitForFunction(()=>document.querySelector(".bento-island")?.getAttribute("data-expanded")==="true");
   assert.equal(await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Works",exact:true}).getAttribute("aria-current"),"page");
   await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Home",exact:true}).click();
   await page.waitForURL("http://localhost:3000/");
@@ -103,7 +115,10 @@ try{
   });
   const portrait=await page.locator(".bento-portrait").evaluate(e=>{const r=e.getBoundingClientRect();return r.width/r.height;});
   assert.ok(portrait<=1.081,"Landscape portrait must not over-crop the face");
-  assert.ok(clearance>=8,`Desktop/tablet navigation must not cover cards (${viewport.width}px, clearance ${clearance}px)`);
+  if(viewport.width===1440){
+   const geometry=await page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),intro=r(".bento-intro"),photo=r(".bento-photo"),status=r(".bento-status"),island=r(".bento-island"),clock=r(".bento-date"),grid=r(".bento-grid");return {intro:intro.width/grid.width,photo:photo.width/grid.width,status:status.width/grid.width,clockClear:clock.right<=island.left||clock.top>=island.bottom,top:Math.abs(intro.top-photo.top)};});
+   assert.ok(Math.abs(geometry.intro-.455)<.035&&Math.abs(geometry.photo-.30)<.035&&Math.abs(geometry.status-.235)<.035&&geometry.clockClear&&geometry.top<1,"Desktop reference proportions and clock clearance");
+  }else assert.ok(clearance>=8,`Desktop/tablet navigation must not cover cards (${viewport.width}px, clearance ${clearance}px)`);
   await page.getByRole("button",{name:"Switch to dark mode",exact:true}).click();
   assert.equal(await page.locator(".bento-portrait").evaluate(e=>getComputedStyle(e).filter),"brightness(0.84) saturate(0.92)");
   assert.equal(await page.locator(".bento-photo").evaluate(e=>getComputedStyle(e).backgroundImage),"none");

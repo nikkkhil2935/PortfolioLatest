@@ -1,7 +1,33 @@
 import PortfolioFooter from "@/components/portfolio-footer";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { DATA } from "@/data/resume";
 import { skillGroups, contributionAreas } from "@/data/profile-details";
-export const metadata: Metadata = {title:"Resources",alternates:{canonical:"/resources"}};
-export default function Resources(){return <main id="main-content" className="project-archive portfolio-section-page resources-page"><Link href="/" className="text-sm underline">← Home</Link><header className="archive-card section-hero"><p className="archive-eyebrow">Resources · {DATA.name}</p><h1 className="text-4xl font-semibold tracking-tight">Resources &amp; tools</h1></header><section className="archive-card section-panel space-y-4"><h2 className="text-xl font-semibold">Open source</h2><div className="grid gap-3">{contributionAreas.map(item=><a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" className="archive-card resource-entry"><h3 className="font-medium">{item.name} ↗</h3><p className="mt-2 text-sm text-muted-foreground">{item.description}</p></a>)}</div><h3 className="font-medium">Project repositories</h3><div className="grid gap-3">{DATA.projects.flatMap(p=>p.links.filter(l=>l.type==="Source"&&l.href).map(l=><a key={p.title+l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="archive-card resource-entry">{p.title} ↗</a>))}</div></section><section id="stack" className="archive-card section-panel space-y-4"><h2 className="text-xl font-semibold">My daily stack</h2><div className="grid gap-4 sm:grid-cols-2">{skillGroups.map(group=><article key={group.name} className="archive-card resource-entry space-y-3"><h3 className="font-semibold">{group.name}</h3><p className="text-sm leading-relaxed text-muted-foreground">{group.skills.join(" · ")}</p></article>)}</div><div className="grid grid-cols-2 gap-3">{DATA.skills.map(({name,icon:Icon})=><div className="flex items-center gap-3 rounded-xl border p-4" key={name}><Icon className="size-6"/>{name}</div>)}</div></section><a href={DATA.contact.social.GitHub.url} className="underline" target="_blank" rel="noopener noreferrer">All GitHub repositories ↗</a><PortfolioFooter/></main>;}
+export const metadata: Metadata={title:"Resources",alternates:{canonical:"/resources"}};
+const repositories=DATA.projects.flatMap(p=>p.links.filter(l=>l.type==="Source"&&l.href).map(l=>({title:p.title,href:l.href})));
+export default function Resources(){
+ return <main id="main-content" className="project-archive portfolio-section-page resources-page">
+  <section className="archive-hero-grid" aria-label="Resources index">
+   <header className="archive-card archive-hero section-hero">
+    <p className="archive-eyebrow">Resources · {DATA.name}</p>
+    <div className="archive-hero-copy"><h1 className="bento-dot-font">RESOURCES<br/>&amp; TOOLS.</h1><p>Open-source contributions, project repositories and the technologies I use to build software.</p></div>
+    <nav className="archive-index-links" aria-label="Resources sections"><a href="#open-source">01 OPEN SOURCE</a><a href="#repositories">02 REPOSITORIES</a><a href="#stack">03 DAILY STACK</a></nav>
+   </header>
+   <aside className="archive-card archive-count"><p className="archive-eyebrow">Index</p><div><strong className="bento-dot-font">{String(repositories.length).padStart(2,"0")}</strong><p>PROJECT REPOSITORY LINKS</p></div><p className="archive-eyebrow">GITHUB · OPEN SOURCE · ENGINEERING</p></aside>
+  </section>
+  <section id="open-source" className="resource-archive-grid" aria-label="Open source">
+   <div className="archive-card resource-section-title"><h2>Open source</h2><span className="archive-eyebrow">01</span></div>
+   {contributionAreas.map((item,i)=><a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" className={"archive-card resource-card"+(i===1?" archive-inverted":"")}><p className="archive-eyebrow">0{i+1} · Contributions</p><h3 className="bento-dot-font">{item.name}</h3><p className="archive-description">{item.description}</p><div className="resource-card-link">VIEW ON GITHUB <ArrowUpRight size={20}/></div></a>)}
+  </section>
+  <section id="repositories" className="resource-archive-grid repositories" aria-label="Project repositories">
+   <div className="archive-card resource-section-title"><h2>Project repositories</h2><span className="archive-eyebrow">02</span></div>
+   {repositories.map((p,i)=><a key={p.title+p.href} href={p.href} target="_blank" rel="noopener noreferrer" className="archive-card resource-card resource-repository"><p className="archive-eyebrow">{String(i+1).padStart(2,"0")} · Source</p><h3 className="bento-dot-font">{p.title}</h3><div className="resource-card-link">SOURCE CODE <ArrowUpRight size={18}/></div></a>)}
+  </section>
+  <section id="stack" className="resource-skill-grid" aria-label="My daily stack">
+   <div className="archive-card resource-section-title"><h2>My daily stack</h2><span className="archive-eyebrow">03</span></div>
+   {skillGroups.map(group=><article key={group.name} className="archive-card"><h3>{group.name}</h3><p className="archive-description">{group.skills.join(" · ")}</p></article>)}
+  </section>
+  <div className="archive-card resource-icons">{DATA.skills.map(({name,icon:Icon})=><div key={name}><Icon className="size-6"/>{name}</div>)}</div>
+  <PortfolioFooter/>
+ </main>;
+}
