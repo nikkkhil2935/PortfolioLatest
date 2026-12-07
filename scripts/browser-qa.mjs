@@ -13,6 +13,7 @@ try{
   for(const path of ["/","/projects","/story","/resources","/content","/resume","/work/text-to-handwriting","/work/kubeguard","/blog/typescript-best-practices"]){
    const r=await page.goto("http://localhost:3000"+path);
    assert.equal(r?.status(),200,path);assert.equal(await page.locator("h1").count(),1,path);
+   if(path.startsWith("/work/"))assert.equal(await page.locator("main img").count(),0,"Project details must have no images");
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+" horizontal overflow");
   }
   await page.goto("http://localhost:3000/");
@@ -24,10 +25,24 @@ try{
    assert.deepEqual(photo,{source:"/me.png",width:768,height:1344,filter:selector===".bento-portrait"?"brightness(0.94) saturate(0.92)":"brightness(0.94)",fit:"cover",opacity:"1"},selector);
   }
   assert.equal(await page.locator(".bento-photo").evaluate(e=>getComputedStyle(e).backgroundImage),"none");
+  assert.match(await page.locator(".bento-portrait").evaluate(e=>getComputedStyle(e).maskImage),/portrait-silhouette\.svg/);
+  assert.equal(await page.locator(".bento-ticker-unit").first().evaluate(e=>parseFloat(getComputedStyle(e).gap)>=14),true);
   await page.getByRole("button",{name:"Open portfolio menu"}).click();
   assert.equal(await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Works",exact:true}).count(),1);
   assert.equal(await page.locator(".island-shortcuts a").count(),3);
   assert.equal(await page.locator(".island-route-grid a").count(),6);
+  if(viewport.width>=640){
+   await page.keyboard.press("Escape");
+   await page.mouse.move(2,2);
+   await page.locator(".bento-island-avatar").hover();
+   assert.equal(await page.locator(".bento-island").getAttribute("data-expanded"),"true");
+   await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Works",exact:true}).hover();
+   assert.notEqual(await page.locator(".island-route-grid a[aria-label=Works] svg").evaluate(e=>getComputedStyle(e).transform),"none");
+   await page.locator(".island-shortcuts a").last().hover();
+   assert.notEqual(await page.locator(".island-shortcuts a").last().locator("svg").evaluate(e=>getComputedStyle(e).transform),"none");
+   await page.mouse.move(2,2);
+   assert.equal(await page.locator(".bento-island").getAttribute("data-expanded"),"false");
+  }
   await page.keyboard.press("Escape");
   assert.equal(await page.getByRole("button",{name:"Open portfolio menu"}).getAttribute("aria-expanded"),"false");
   assert.equal(await page.locator(".bento-status a").getAttribute("href"),"mailto:nikhilpatil29032005@gmail.com");
@@ -42,6 +57,7 @@ try{
   await page.locator(".bento-works").click();
   await page.waitForURL("**/projects");
   assert.ok(await page.locator(".archive-project").count()>0);
+  assert.equal(await page.locator(".archive-project img").count(),0,"Works must have no project thumbnails");
   assert.equal(await page.locator(".archive-index-links a").count(),await page.locator(".archive-project").count());
   assert.equal(await page.locator(".archive-footer").count(),1);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Project archive must not overflow");

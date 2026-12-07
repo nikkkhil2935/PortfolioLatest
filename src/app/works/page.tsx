@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { projectGroups } from "@/data/profile-details";
@@ -32,7 +31,6 @@ export default function Works(){
     return <article id={p.slug} key={p.slug} className={"archive-card archive-project"+(themes.has(i)?" archive-inverted":"")} style={{"--project-accent":palette[i%palette.length]} as React.CSSProperties}>
       <div className="archive-project-top"><p className="archive-eyebrow"><i/>{pad(i+1)} / {pad(entries.length)} · {group}</p><span className="bento-dot-font">{pad(i+1)}</span></div>
       <div className="archive-project-copy"><h2 className="bento-dot-font">{p.title}</h2><p className="archive-project-subtitle">{group}</p><p className="archive-description">{p.description.replace(/\*\*/g,"")}</p></div>
-      {p.image&&<Link className="archive-preview" href={"/work/"+p.slug} aria-label={p.title+" project details"}><Image src={p.image} alt={p.title+" preview"} width={640} height={360} sizes="(max-width:640px) 100vw,(max-width:1024px) 50vw,33vw" className="archive-preview-image"/></Link>}
       <div className="archive-facts">{[["Year",p.dates],["Stack",p.technologies[0]??"—"],["Access",hasWebsite?"Website":hasSource?"Source":"Overview"]].map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
       <div className="archive-tags">{p.technologies.map(t=><span key={t}>{t}</span>)}</div>
       <div className="archive-actions">{p.links.map(l=><a className={l.type==="Website"?"archive-primary":""} key={l.type+l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.type==="Source"?<DATA.contact.social.GitHub.icon className="size-3.5"/>:<ExternalLink size={14}/>} {l.type==="Website"?"Website":l.type}</a>)}<Link href={"/work/"+p.slug}>Details <ArrowUpRight size={14}/></Link></div>

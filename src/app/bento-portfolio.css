@@ -256,3 +256,65 @@ body.portfolio-root { background: oklch(.12 0 0); }
 @media(min-width:640px){.archive-hero-grid{grid-template-columns:2fr 1fr;}.archive-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.archive-footer{grid-template-columns:2fr 1fr 1fr;}.archive-footer-bottom{grid-column:1/-1;}}
 @media(min-width:1024px){.archive-project-grid{grid-template-columns:repeat(12,minmax(0,1fr));}.archive-project-grid>*{grid-column:span 4;}.archive-project-grid>*:nth-child(5n+1){grid-column:span 7;}.archive-project-grid>*:nth-child(5n+2){grid-column:span 5;}}
 @media(max-width:639px){.project-archive{--archive-gap:8px;}.archive-count{min-height:180px;}.archive-facts>div{padding:8px;}.archive-facts strong{font-size:12px;}.archive-project{gap:16px;}.archive-footer-bottom{font-size:11px;}}
+
+/* December reference pass: round matrix glyphs, spaced tracks and hover micro-interactions. */
+.bento-dot-font{font-variation-settings:"ROND" 100;}
+.bento-ticker-track>.bento-ticker-unit{display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);padding-inline-end:clamp(14px,1.8vw,28px);flex:none;}
+.bento-ticker-unit>span{display:block;flex:none;}
+.bento-ticker-separator{font-family:Georgia,serif!important;font-size:.58em;opacity:.65;flex:none;line-height:1;}
+.bento-ticker{letter-spacing:.025em;line-height:1.2;}
+.bento-resource-text{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+.resource-line{overflow:hidden;min-width:0;font-family:Georgia,serif;font-size:clamp(13px,1.1vw,18px);}
+.resource-line:nth-child(2){font:11px/1.45 var(--font-mono),monospace;}
+.resource-line:nth-child(2) .bento-ticker-track{animation-direction:reverse;animation-duration:25s;}
+.resource-token{display:flex!important;align-items:center;gap:clamp(14px,1.8vw,28px);}
+.bento-island[data-expanded=true]{box-shadow:0 18px 55px #000a,0 0 34px #00d4a414,inset 0 0 0 1px #ffffff24;}
+.bento-menu .island-shortcuts a,.bento-menu .island-route-grid a{transition:background .2s ease,color .2s ease,transform .2s ease;}
+.island-shortcuts svg,.island-route-grid svg,.bento-arrow svg,.bento-social svg,.archive-more svg,.archive-footer-cta svg,.archive-actions svg{transition:transform .24s cubic-bezier(.2,.8,.25,1.3),opacity .24s ease;transform-origin:center;}
+@media(hover:hover) and (pointer:fine){
+ .island-shortcuts a:hover svg,.bento-social:hover svg,.archive-footer-socials a:hover svg{transform:translateY(-2px) scale(1.22);}
+ .island-route-grid a:hover svg,.bento-link:hover .bento-arrow svg,.archive-more:hover svg,.archive-footer-cta:hover svg{transform:rotate(45deg);opacity:1;}
+ .bento-link:hover .bento-arrow{transform:none;}
+ .island-theme-control:hover svg{transform:rotate(20deg);}
+ .island-shortcuts a:active,.island-route-grid a:active{transform:scale(.98);}
+ .archive-actions a:hover svg{transform:translateY(-2px) scale(1.12);}
+ .archive-project:target{outline:2px solid var(--project-accent);outline-offset:-2px;}
+}
+@media(prefers-reduced-motion:no-preference){
+ .island-theme-control svg{transition:transform .24s ease;}
+ .bento-island[data-expanded=true] .bento-menu{animation:bento-menu-enter .22s cubic-bezier(.2,.8,.2,1) both;}
+ html{scroll-behavior:smooth;}
+}
+/* The existing full-resolution portrait is rendered through a local alpha mask.
+   Its source file is never modified. No rectangular blue photo edges. */
+.bento-photo{background:#a9a9a9;}
+.bento-home[data-mode=dark] .bento-photo{background:#111;}
+.bento-photo-frame{isolation:isolate;background:radial-gradient(ellipse at 50% 25%,#dedede,#999 85%);}
+.bento-photo-frame::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#0002 1px,transparent 1.6px);background-size:10px 10px;pointer-events:none;z-index:0;mask-image:linear-gradient(#000 60%,transparent);}
+.bento-home[data-mode=dark] .bento-photo-frame{background:radial-gradient(ellipse at 50% 23%,#303030,#080808 85%);}
+.bento-home[data-mode=dark] .bento-photo-frame::before{background-image:radial-gradient(circle,#ffffff15 1px,transparent 1.6px);}
+.bento-photo-subject{position:absolute;z-index:1;left:50%;width:min(120cqw,110cqh);aspect-ratio:768/1344;top:calc(5px - min(120cqw,110cqh)*.285);transform:translateX(-50%);filter:drop-shadow(0 3px 9px #0003);}
+.bento-home[data-mode=dark] .bento-photo-subject{filter:drop-shadow(0 0 1.5px #ffffff90) drop-shadow(0 0 11px #ffffff18);}
+.bento-photo-frame .bento-portrait{width:100%!important;height:100%!important;left:0!important;right:auto!important;transform:none;object-position:center;mask-image:url("/portrait-silhouette.svg");mask-size:100% 100%;mask-position:center;mask-repeat:no-repeat;}
+.bento-photo-frame::after{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;background:linear-gradient(to top,#0009,transparent 24%);}
+.bento-home[data-mode=dark] .bento-photo-frame::after{background:linear-gradient(to top,#000b,transparent 28%);}
+.bento-home[data-mode=dark] .bento-portrait{filter:brightness(.84) saturate(.92);}
+/* Project cards intentionally contain no thumbnails. The same visual system
+   now continues into the story, content, resources and project details. */
+.portfolio-section-page>header.section-hero{min-height:clamp(210px,35svh,390px);display:flex;flex-direction:column;justify-content:center;gap:16px;border-bottom:0!important;padding:clamp(20px,3vw,44px)!important;}
+.portfolio-section-page .section-hero h1,.portfolio-section-page .section-hero h1 span{font-family:var(--font-dot),monospace;font-variation-settings:"ROND" 100;font-weight:700;font-size:clamp(30px,5vw,68px);line-height:1.12;letter-spacing:.015em;text-transform:uppercase;}
+.portfolio-section-page .section-hero p:not(.archive-eyebrow){max-width:78ch;line-height:1.75;letter-spacing:.025em;color:var(--muted-text);}
+.portfolio-section-page>section.section-panel{display:grid;align-content:start;gap:18px;}
+.portfolio-section-page .section-panel h2{font-family:Georgia,serif;font-weight:400;text-transform:uppercase;font-size:clamp(18px,2vw,26px);line-height:1.3;}
+.portfolio-section-page .section-panel p{line-height:1.7;overflow-wrap:anywhere;}
+.portfolio-section-page .section-panel .resource-entry{background:var(--chip);box-shadow:none;border:1px solid var(--line);padding:16px;}
+.portfolio-section-page .milestone-card>p:first-child{font-family:var(--font-dot),monospace;font-variation-settings:"ROND" 100;font-size:clamp(28px,4vw,48px);line-height:1.2;}
+.portfolio-section-page>a:first-child{width:max-content;color:var(--archive-ink);background:var(--archive-card);}
+.journal-page .section-hero{min-height:clamp(220px,35svh,380px);display:flex;flex-direction:column;justify-content:center;}
+.journal-page .section-hero h1{font-size:clamp(32px,5vw,68px);line-height:1.15;}
+.journal-page .section-hero h1 span{font:12px/1.4 var(--font-mono),monospace;letter-spacing:.05em;}
+.journal-archive-grid{display:grid;gap:var(--archive-gap);}
+.journal-entry{display:flex;gap:14px;min-height:150px;align-items:flex-start;}
+.journal-entry-title{font-size:clamp(20px,2.5vw,34px);line-height:1.25;letter-spacing:0;}
+@media(min-width:760px){.journal-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.resources-page .section-panel>div.grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.project-archive *, .project-archive *::before,.project-archive *::after{transition:none!important;animation:none!important;}}

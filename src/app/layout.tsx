@@ -20,7 +20,7 @@ const geistMono = Geist_Mono({
   variable: "--font-mono",
 });
 
-const dot = Doto({subsets:["latin"],weight:"variable",variable:"--font-dot"});
+const dot = Doto({subsets:["latin"],weight:"variable",axes:["ROND"],variable:"--font-dot"});
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),

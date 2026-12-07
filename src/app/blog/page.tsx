@@ -1,3 +1,4 @@
+import PortfolioFooter from "@/components/portfolio-footer";
 import BlurFade from "@/components/magicui/blur-fade";
 import { allPosts } from "content-collections";
 import Link from "next/link";
@@ -48,8 +49,8 @@ export default async function BlogPage({
   });
 
   return (
-    <main id="main-content">
-      <BlurFade delay={BLUR_FADE_DELAY}>
+    <main id="main-content" className="project-archive portfolio-section-page journal-page">
+      <BlurFade delay={BLUR_FADE_DELAY} className="archive-card section-hero">
         <h1 className="text-2xl font-semibold tracking-tight mb-2">Blog <span className="ml-1 bg-card border border-border rounded-md px-2 py-1 text-muted-foreground text-sm">{sortedPosts.length} posts</span></h1>
         <p className="text-sm text-muted-foreground mb-8">
           My thoughts on software development, life, and more.
@@ -59,21 +60,21 @@ export default async function BlogPage({
       {paginatedPosts.length > 0 ? (
         <>
           <BlurFade delay={BLUR_FADE_DELAY * 2}>
-            <div className="flex flex-col gap-5">
+            <div className="journal-archive-grid">
               {paginatedPosts.map((post, id) => {
                 const slug = post._meta.path.replace(/\.mdx$/, "");
                 const indexNumber = (pagination.page - 1) * PAGE_SIZE + id + 1;
                 return (
                   <BlurFade delay={BLUR_FADE_DELAY * 3 + id * 0.05} key={slug}>
                     <Link
-                      className="flex items-start gap-x-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      className="archive-card journal-entry group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                       href={`/blog/${slug}`}
                     >
                       <span className="text-xs font-mono tabular-nums font-medium mt-[5px]">
                         {String(indexNumber).padStart(2, "0")}.
                       </span>
                       <div className="flex flex-col gap-y-2 flex-1">
-                        <p className="tracking-tight text-lg font-medium">
+                        <p className="journal-entry-title bento-dot-font">
                           <span className="group-hover:text-foreground transition-colors">
                             {post.title}
                             <ChevronRight
@@ -139,6 +140,7 @@ export default async function BlogPage({
           </div>
         </BlurFade>
       )}
+      <PortfolioFooter/>
     </main>
   );
 }

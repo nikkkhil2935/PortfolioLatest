@@ -36,31 +36,33 @@ export default function PortfolioIsland(){
  const dark=mounted&&resolvedTheme==="dark";
  const section=pathname==="/"?"Available":pathname.startsWith("/work/")?"Projects":pathname.startsWith("/blog/")?"Content":routes.find(([,href])=>href===pathname)?.[0]??(pathname==="/resume"?"Résumé":"Available");
  const [openPath,setOpenPath]=useState<string|null>(null);
- const open=openPath===pathname;
+ const [hoverPath,setHoverPath]=useState<string|null>(null);
+ const open=openPath===pathname||hoverPath===pathname;
+ const close=()=>{setOpenPath(null);setHoverPath(null);};
  const nav=useRef<HTMLElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
  useEffect(()=>{
   if(!open)return;
-  const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!nav.current?.contains(e.target))setOpenPath(null);};
+  const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!nav.current?.contains(e.target)){setOpenPath(null);setHoverPath(null);}};
   document.addEventListener("pointerdown",outside);
   return ()=>document.removeEventListener("pointerdown",outside);
  },[open]);
  return <header className="bento-island-wrap">
-  <nav ref={nav} aria-label="Main navigation" className="bento-island" data-expanded={open} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();setOpenPath(null);trigger.current?.focus();}}}>
-   <button ref={trigger} type="button" className="bento-island-button" aria-expanded={open} aria-controls="bento-menu" aria-label={open?"Close menu":"Open portfolio menu"} onClick={()=>setOpenPath(open?null:pathname)}>
+  <nav ref={nav} aria-label="Main navigation" className="bento-island" data-expanded={open} onPointerEnter={e=>{if(e.pointerType==="mouse"&&window.matchMedia("(hover: hover) and (pointer: fine)").matches)setHoverPath(pathname);}} onPointerLeave={()=>setHoverPath(null)} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close();trigger.current?.focus();}}}>
+   <button ref={trigger} type="button" className="bento-island-button" aria-expanded={open} aria-controls="bento-menu" aria-label={open?"Close menu":"Open portfolio menu"} onClick={()=>{if(openPath===pathname)close();else setOpenPath(pathname);}}>
     <Image src="/me.png" alt="" width={44} height={44} unoptimized className="bento-island-avatar"/>
     {open?<span className="island-profile-text"><span className="bento-dot-font">{DATA.name}</span><span className="island-profile-meta"><i/>Open to work · Vasai {time}</span></span>:<><span className="bento-dot-font">{section}</span><span className="bento-island-divider" aria-hidden="true"/><span className="bento-island-clock">{time}</span><span className="bento-signal" aria-hidden="true"><i/><i/><i/><i/></span></>}
    </button>
    <div id="bento-menu" className="bento-menu" hidden={!open}>
     <button type="button" className="island-theme-control" aria-label={dark?"Menu: switch to light mode":"Menu: switch to dark mode"} onClick={()=>setTheme(dark?"light":"dark")}>{dark?<Moon size={20}/>:<Sun size={20}/>}</button>
     <div className="island-shortcuts">
-     <a href={DATA.contact.social.email.url} onClick={()=>setOpenPath(null)}><Mail size={18}/>Email</a>
-     <Link href="/resume" onClick={()=>setOpenPath(null)}><FileText size={18}/>Résumé</Link>
-     <a href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer" onClick={()=>setOpenPath(null)}><DATA.contact.social.GitHub.icon className="size-[18px]"/>GitHub</a>
+     <a href={DATA.contact.social.email.url} onClick={close}><Mail size={18}/>Email</a>
+     <Link href="/resume" onClick={close}><FileText size={18}/>Résumé</Link>
+     <a href={DATA.contact.social.GitHub.url} target="_blank" rel="noopener noreferrer" onClick={close}><DATA.contact.social.GitHub.icon className="size-[18px]"/>GitHub</a>
     </div>
     <div className="island-route-grid">
-     {routes.map(([label,href,accessible])=><Link key={href} href={href} aria-label={accessible} aria-current={isActive(pathname,href)?"page":undefined} onClick={()=>setOpenPath(null)}>{label}<ArrowUpRight size={15}/></Link>)}
-     <a href={DATA.contact.social.email.url} onClick={()=>setOpenPath(null)}>Contact<ArrowUpRight size={15}/></a>
+     {routes.map(([label,href,accessible])=><Link key={href} href={href} aria-label={accessible} aria-current={isActive(pathname,href)?"page":undefined} onClick={close}>{label}<ArrowUpRight size={15}/></Link>)}
+     <a href={DATA.contact.social.email.url} onClick={close}>Contact<ArrowUpRight size={15}/></a>
     </div>
    </div>
   </nav>
