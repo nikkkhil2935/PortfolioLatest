@@ -111,7 +111,7 @@ try{
   assert.ok(Math.min(layout.photoBottom,layout.islandTop)-layout.photoTop>=layout.photoHeight*.8,"At least 80% of portrait should appear before floating navigation");
   await context.close();
  }
- for(const [viewport,expectedColumns,expectedRows] of [[{width:768,height:1024},4,6],[{width:1024,height:768},5,6],[{width:1440,height:900},5,6],[{width:1920,height:900},6,4]]){
+ for(const [viewport,expectedColumns,expectedRows] of [[{width:768,height:1024},4,6],[{width:1024,height:768},5,6],[{width:1280,height:600},5,6],[{width:1366,height:650},5,6],[{width:1440,height:900},5,6],[{width:1640,height:798},5,6],[{width:1920,height:900},5,6],[{width:2560,height:1080},5,6]]){
   const context=await browser.newContext({viewport,reducedMotion:"reduce"});
   const page=await context.newPage();await page.goto("http://localhost:3000/");
   const grid=await page.locator(".bento-grid").evaluate(e=>{const c=getComputedStyle(e);return {columns:c.gridTemplateColumns.split(" ").length,rows:c.gridTemplateRows.split(" ").length,overflow:document.documentElement.scrollWidth>innerWidth+1};});
@@ -124,9 +124,11 @@ try{
   const portrait=await page.locator(".bento-portrait").evaluate(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return {width:r.width,height:r.height,parentWidth:p.width,parentHeight:p.height};});
   assert.equal(portrait.width,portrait.parentWidth,"Portrait fills card width");
   assert.equal(portrait.height,portrait.parentHeight,"Portrait fills card height");
-  if(viewport.width===1440){
+  if(viewport.width>=1024){
    const geometry=await page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),intro=r(".bento-intro"),photo=r(".bento-photo"),status=r(".bento-status"),island=r(".bento-island"),clock=r(".bento-date"),grid=r(".bento-grid");return {intro:intro.width/grid.width,photo:photo.width/grid.width,status:status.width/grid.width,clockClear:clock.right<=island.left||clock.top>=island.bottom,top:Math.abs(intro.top-photo.top)};});
    assert.ok(Math.abs(geometry.intro-.455)<.035&&Math.abs(geometry.photo-.30)<.035&&Math.abs(geometry.status-.235)<.035&&geometry.clockClear&&geometry.top<1,"Desktop reference proportions and clock clearance");
+   const screen=await page.evaluate(()=>{const photo=document.querySelector(".bento-photo").getBoundingClientRect(),island=document.querySelector(".bento-island").getBoundingClientRect(),tiles=[...document.querySelectorAll(".bento-tile")].map(el=>el.getBoundingClientRect());return {height:document.documentElement.scrollHeight,viewport:innerHeight,top:Math.min(...tiles.map(r=>r.top)),bottom:Math.max(...tiles.map(r=>r.bottom)),overlap:Math.min(photo.right,island.right)-Math.max(photo.left,island.left),islandTop:island.top,photoTop:photo.top};});
+   assert.ok(screen.height<=screen.viewport+1&&screen.top<=14&&screen.bottom<=screen.viewport&&screen.overlap>0&&Math.abs(screen.islandTop-screen.photoTop)<=6,`Single-screen desktop grid and portrait island: ${viewport.width}x${viewport.height} ${JSON.stringify(screen)}`);
   }else assert.ok(clearance>=8,`Desktop/tablet navigation must not cover cards (${viewport.width}px, clearance ${clearance}px)`);
   await page.getByRole("button",{name:"Switch to dark mode",exact:true}).click();
   await page.locator(".bento-portrait").evaluate(e=>e.decode());
