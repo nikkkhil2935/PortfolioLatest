@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 const require=createRequire(resolve(process.env.QA_TOOLS||".","package.json"));
-const {chromium}=require("playwright");
+const {chromium,webkit}=require("playwright");
 const AxeBuilder=require("@axe-core/playwright").default;
 const browser=await chromium.launch();
 try{
@@ -135,3 +135,28 @@ try{
  for(const [oldPath,newPath] of [["/works","/projects"],["/about","/story"],["/blog?page=2","/content?page=2"]]){const response=await fetch("http://localhost:3000"+oldPath,{redirect:"manual"});assert.equal(response.status,308);const redirected=new URL(response.headers.get("location"),"http://localhost:3000");assert.equal(redirected.pathname+redirected.search,newPath);}
  for(const path of ["/robots.txt","/sitemap.xml"])assert.equal((await fetch("http://localhost:3000"+path)).status,200);
 }finally{await browser.close();}
+
+/* iPhone regression: verify every project card encloses every action,
+   including after font loading and switching theme in WebKit. */
+const safari=await webkit.launch();
+try {
+ for(const width of [320,390,430]){
+  const context=await safari.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3,reducedMotion:"reduce"});
+  try {
+   const page=await context.newPage();
+   await page.goto("http://localhost:3000/projects");
+   await page.evaluate(()=>document.fonts.ready);
+   for(const theme of ["light","dark"]){
+    await page.evaluate(theme=>{document.documentElement.classList.toggle("dark",theme==="dark");},theme);
+    const failures=await page.locator(".archive-project").evaluateAll(cards=>cards.flatMap(card=>{
+     const r=card.getBoundingClientRect(),actions=card.querySelector(".archive-actions"),a=actions.getBoundingClientRect();
+     const children=[...card.children,...actions.querySelectorAll("a")];
+     const invalid=children.filter(el=>{const b=el.getBoundingClientRect();return b.top<r.top-1||b.bottom>r.bottom-12||b.left<r.left-1||b.right>r.right+1;});
+     return invalid.length||r.bottom-a.bottom<16? [{id:card.id,bottom:r.bottom,actionsBottom:a.bottom,invalid:invalid.map(el=>el.className)}]:[];
+    }));
+    assert.deepEqual(failures,[],`WebKit ${width}px ${theme}: project card content stays inside its padding`);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"WebKit project page horizontal overflow");
+   }
+  } finally {await context.close();}
+ }
+} finally {await safari.close();}
