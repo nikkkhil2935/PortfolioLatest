@@ -61,7 +61,8 @@ try{
   await page.mouse.move(2,2);
   await page.getByRole("button",{name:"Switch to dark mode",exact:true}).click();
   assert.equal(await page.locator(".bento-home").getAttribute("data-mode"),"dark");
-  for(const [selector,source,width,height] of [[".bento-portrait","/portrait-dark.webp",1086,1448],[".bento-island-avatar","/avatar-dark.webp",160,160]]){
+  assert.equal(await page.locator(".bento-photo-frame").evaluate(e=>getComputedStyle(e).backgroundImage.includes("radial-gradient")),true,"The light portrait background remains in dark mode");
+  for(const [selector,source,width,height] of [[".bento-portrait","/portrait-light.webp",948,1446],[".bento-island-avatar","/avatar-light.webp",160,160]]){
    const image=page.locator(selector);await image.evaluate(img=>img.decode());
    assert.deepEqual(await image.evaluate(img=>({source:new URL(img.currentSrc).pathname,width:img.naturalWidth,height:img.naturalHeight,filter:getComputedStyle(img).filter,mask:getComputedStyle(img).maskImage})),{source,width,height,filter:"none",mask:"none"},selector+" dark mode");
   }
@@ -121,7 +122,7 @@ try{
   }else assert.ok(clearance>=8,`Desktop/tablet navigation must not cover cards (${viewport.width}px, clearance ${clearance}px)`);
   await page.getByRole("button",{name:"Switch to dark mode",exact:true}).click();
   await page.locator(".bento-portrait").evaluate(e=>e.decode());
-  assert.equal(await page.locator(".bento-portrait").evaluate(e=>new URL(e.currentSrc).pathname),"/portrait-dark.webp");
+  assert.equal(await page.locator(".bento-portrait").evaluate(e=>new URL(e.currentSrc).pathname),"/portrait-light.webp");
   await context.close();
  }
  const c=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const p=await c.newPage();

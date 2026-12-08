@@ -96,7 +96,6 @@ body.portfolio-root { background: oklch(.12 0 0); }
 .bento-island {position:relative;pointer-events:auto;border-radius:999px;background:#000;color:#fff;box-shadow:0 14px 44px -10px #0009,inset 0 0 0 1px #ffffff1f;}
 .bento-island-button {border:0;background:none;color:#fff!important;display:flex;align-items:center;gap:10px;height:44px;min-width:229px;justify-content:space-between;padding:6px 16px 6px 6px;font-size:15px;white-space:nowrap;cursor:pointer;}
 .bento-island-avatar {border-radius:50%;object-fit:cover;background:#d0d0d0;}
-.dark .bento-island-avatar {background:#242424;}
 .bento-island .bento-dot-font{letter-spacing:.035em;}
 .bento-island :focus-visible{outline:2px solid #00ae80;outline-offset:-3px;}
 .bento-island a{text-decoration:none;}
@@ -274,14 +273,10 @@ body.portfolio-root { background: oklch(.12 0 0); }
  .bento-island[data-expanded=true] .bento-menu{animation:bento-menu-enter .22s cubic-bezier(.2,.8,.2,1) both;}
  html{scroll-behavior:smooth;}
 }
-/* Owner-provided theme portraits; keep the supplied dark background and
-   transparent light cutout. No hand-traced mask, artificial shadows, or filters. */
+/* Use the same owner-provided color portrait and light background in both themes. */
 .bento-photo{background:#b8b8b8;}
-.bento-home[data-mode=dark] .bento-photo{background:#171717;}
 .bento-photo-frame{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(circle,#0002 1px,transparent 1.6px) 0 0/10px 10px,radial-gradient(ellipse at 50% 20%,#dedede,#a8a8a8);}
-.bento-home[data-mode=dark] .bento-photo-frame{background:#171717;}
 .bento-photo-frame .bento-portrait{object-fit:cover;object-position:center 8%;}
-.bento-home[data-mode=dark] .bento-photo-frame .bento-portrait{object-position:center 7%;}
 .bento-island-avatar{object-position:center;}
 /* Project cards intentionally contain no thumbnails. The same visual system
    now continues into the story, content, resources and project details. */
