@@ -424,3 +424,44 @@ body.portfolio-root { background: oklch(.12 0 0); }
 .bento-home[data-mode=dark] .bento-resources{background:radial-gradient(ellipse at 0 0,#ffffff0b,transparent 43%),radial-gradient(ellipse at 100% 100%,#ffffff12,transparent 54%),#1b1b1b;box-shadow:inset 0 1px 0 #ffffff12,inset 0 0 0 1px #ffffff0d;}
 @media(max-width:639px){.bento-resources h2{margin-top:8px;}.bento-resource-text{top:57%;}}
 @media(prefers-reduced-motion:reduce){.resource-line .bento-ticker-track{animation:none!important;}}
+
+/* Content-sized archive headers avoid iOS grid/flex intrinsic-height clipping.
+   Keep the footer's controls aligned in both themes and on narrow devices. */
+.archive-hero-grid{grid-auto-rows:auto;}
+.archive-hero-grid>.archive-card{height:auto;}
+.archive-hero-grid>.archive-card>*{flex-shrink:0;min-width:0;}
+.archive-hero-grid .archive-actions{padding:0;align-items:stretch;}
+.archive-hero-grid .archive-actions a{min-height:44px;flex:0 0 auto;}
+.archive-footer-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;align-items:center;gap:12px;padding:12px clamp(16px,1.5vw,28px);}
+.archive-footer-copyright,.archive-footer-location{min-width:0;line-height:1.5;}
+.archive-footer-location{white-space:nowrap;justify-self:end;}
+.archive-footer-bottom button{justify-self:end;flex:none;}
+.archive-footer-cta>div svg{flex:none;}
+.archive-footer-email{min-width:0;}
+/* Identical, non-shrinking repeated groups keep the marquee seamless. */
+.bento-ticker-track,.bento-stack-track{flex:none;min-width:max-content;transform:translate3d(0,0,0);will-change:transform;}
+.bento-ticker-track>.bento-ticker-unit,.bento-ticker-track>.bento-about-unit,.bento-stack-track>.bento-stack-group{flex:0 0 auto;min-width:max-content;}
+@keyframes bento-marquee{from{transform:translate3d(0,0,0);}to{transform:translate3d(-50%,0,0);}}
+@media(prefers-reduced-motion:no-preference){
+ .bento-ticker-track,.bento-stack-track{animation-name:bento-marquee;animation-timing-function:linear;animation-iteration-count:infinite;animation-play-state:running;}
+ .bento-hello .bento-ticker-track{animation-duration:18s;}
+ .bento-about .bento-ticker-track{animation-duration:24s;}
+ .bento-stack-track{animation-duration:26s;}
+}
+@media(max-width:639px){
+ .archive-hero-grid{display:block;}
+ .archive-hero-grid>.archive-card{display:block;height:auto;min-height:0;padding:16px 16px 20px;}
+ .archive-hero-grid>.archive-card+ .archive-card{margin-block-start:var(--archive-gap);}
+ .archive-hero-grid>.archive-card>*+*{margin-block-start:20px;}
+ .archive-hero-grid>.archive-card .archive-hero-copy h1{margin-bottom:20px;}
+ .archive-hero-grid>.archive-card .archive-actions{margin-top:24px;}
+ .archive-hero-grid>.archive-count strong{font-size:60px;}
+ .archive-footer-bottom{grid-template-columns:minmax(0,1fr) 36px;gap:4px 12px;}
+ .archive-footer-copyright{grid-column:1;grid-row:1;}
+ .archive-footer-location{grid-column:1;grid-row:2;justify-self:start;}
+ .archive-footer-bottom button{grid-column:2;grid-row:1 / span 2;}
+ .bento-ticker-row{gap:7px;}
+ .bento-hello .bento-ticker{font-size:clamp(15px,4.6vw,20px);}
+ .bento-stack-icons{width:100%;margin-inline:0;}
+}
+@media(prefers-reduced-motion:reduce){.bento-ticker-track,.bento-stack-track{will-change:auto;transform:none;animation:none!important;}}
