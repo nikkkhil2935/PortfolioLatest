@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { DM_Sans, Geist_Mono, Doto } from "next/font/google";
+import { DM_Sans, Geist_Mono, Doto, Old_Standard_TT } from "next/font/google";
 import "./globals.css";
 import "./bento-portfolio.css";
 
@@ -21,6 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 const dot = Doto({subsets:["latin"],weight:"variable",axes:["ROND"],variable:"--font-dot"});
+const display = Old_Standard_TT({subsets:["latin"],weight:"400",variable:"--font-display",display:"swap"});
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -67,7 +68,8 @@ export default function RootLayout({
           "portfolio-root min-h-screen bg-background font-sans antialiased relative",
           sans.variable,
           geistMono.variable,
-          dot.variable
+          dot.variable,
+          display.variable
         )}
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="portfolio-theme">

@@ -29,6 +29,10 @@ try{
   assert.equal(await page.locator(".bento-ticker-unit").first().evaluate(e=>parseFloat(getComputedStyle(e).gap)>=9),true);
   const resourceFonts=await page.locator(".resource-line").evaluateAll(lines=>lines.map(line=>[...line.querySelectorAll(".resource-token")].map(token=>getComputedStyle(token).fontFamily)));
   assert.ok(resourceFonts.every(line=>new Set(line).size===1),"Resource ticker must not alternate fonts");
+  const resourceGeometry=await page.locator(".bento-resources").evaluate(card=>{const rail=card.querySelector(".bento-resource-text"),h=card.querySelector("h2"),arrow=card.querySelector(".bento-arrow"),a=card.getBoundingClientRect(),b=rail.getBoundingClientRect();return {fullWidth:Math.abs(a.width-b.width)<2,center:(b.top+b.height/2-a.top)/a.height,titleClear:h.getBoundingClientRect().bottom<=b.top,arrowClear:b.bottom<=arrow.getBoundingClientRect().top,mask:getComputedStyle(rail).maskImage,fonts:[...rail.querySelectorAll(".resource-line")].map(e=>getComputedStyle(e).fontFamily),separators:[...rail.querySelectorAll(".resource-line")].map(e=>e.querySelector(".resource-separator").textContent)};});
+  assert.ok(resourceGeometry.fullWidth&&resourceGeometry.center>=.5&&resourceGeometry.center<=.6&&resourceGeometry.titleClear&&resourceGeometry.arrowClear,"Resource card rail spacing");
+  assert.ok(resourceGeometry.mask.includes("linear-gradient")&&resourceGeometry.fonts[0]!==resourceGeometry.fonts[1]);
+  assert.deepEqual(resourceGeometry.separators,["✦","·"]);
   assert.equal(await page.locator(".bento-about-unit").count(),2);
   await page.mouse.move(2,2);
   await page.locator(".bento-island-button").focus();
