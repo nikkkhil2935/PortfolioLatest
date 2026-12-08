@@ -1,3 +1,4 @@
+import PortfolioFooter from "@/components/portfolio-footer";
 import { allPosts } from "content-collections";
 import { formatDate } from "@/lib/utils";
 import { DATA } from "@/data/resume";
@@ -115,7 +116,7 @@ export default async function Blog({
   }).replace(/</g, "\\u003c");
 
   return (
-    <main id="main-content">
+    <main id="main-content" className="project-archive portfolio-section-page journal-detail-page">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -123,10 +124,11 @@ export default async function Blog({
           __html: jsonLdContent,
         }}
       />
+      <div className="archive-card journal-article">
       <div className="flex justify-start gap-4 items-center">
-        <Link href="/content" className="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-6 group" aria-label="Back to Blog">
+        <Link href="/content" className="text-sm text-muted-foreground hover:text-foreground transition-colors border border-border rounded-lg px-2 py-1 inline-flex items-center gap-1 mb-6 group" aria-label="Back to Journal">
           <ChevronLeft className="size-3 group-hover:-translate-x-px transition-transform" />
-          Back to Blog
+          Back to Journal
         </Link>
       </div>
       <div className="flex flex-col gap-4">
@@ -189,6 +191,8 @@ export default async function Blog({
           )}
         </div>
       </nav>
+      </div>
+      <PortfolioFooter/>
     </main>
   );
 }
