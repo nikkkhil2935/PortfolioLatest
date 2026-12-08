@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -49,7 +49,18 @@ export default function PortfolioIsland(){
  const [hoverPath,setHoverPath]=useState<string|null>(null);
  const open=openPath===pathname||hoverPath===pathname;
  const hoverSuppressed=useRef(false);
- const close=()=>{hoverSuppressed.current=true;setOpenPath(null);setHoverPath(null);};
+ const [closingPath,setClosingPath]=useState<string|null>(null);
+ const closeTimer=useRef<number|undefined>(undefined);
+ const visualOpen=open||closingPath===pathname;
+ const closing=!open&&visualOpen;
+ const beginExit=useCallback(()=>{
+  window.clearTimeout(closeTimer.current);
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setClosingPath(null);return;}
+  setClosingPath(pathname);
+  closeTimer.current=window.setTimeout(()=>setClosingPath(null),110);
+ },[pathname]);
+ const close=()=>{if(open)beginExit();hoverSuppressed.current=true;setOpenPath(null);setHoverPath(null);};
+ useEffect(()=>()=>window.clearTimeout(closeTimer.current),[]);
  const nav=useRef<HTMLElement>(null);
  const trigger=useRef<HTMLButtonElement>(null);
  useEffect(()=>{
@@ -59,20 +70,20 @@ export default function PortfolioIsland(){
  },[]);
  useEffect(()=>{
   if(!open)return;
-  const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!nav.current?.contains(e.target)){setOpenPath(null);setHoverPath(null);}};
+  const outside=(e:PointerEvent)=>{if(e.target instanceof Node&&!nav.current?.contains(e.target)){beginExit();setOpenPath(null);setHoverPath(null);}};
   document.addEventListener("pointerdown",outside);
   return ()=>document.removeEventListener("pointerdown",outside);
- },[open]);
+ },[open,beginExit]);
  return <header className="bento-island-wrap">
-  <nav ref={nav} aria-label="Main navigation" className="bento-island" data-expanded={open} onPointerEnter={e=>{if(!hoverSuppressed.current&&e.pointerType==="mouse"&&window.matchMedia("(min-width: 640px) and (hover: hover) and (pointer: fine)").matches)setHoverPath(pathname);}} onPointerMove={e=>{if(!hoverSuppressed.current&&e.pointerType==="mouse"&&window.matchMedia("(min-width: 640px) and (hover: hover) and (pointer: fine)").matches)setHoverPath(pathname);}} onPointerLeave={()=>{hoverSuppressed.current=false;setHoverPath(null);}} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close();trigger.current?.focus();}}}>
+  <nav ref={nav} aria-label="Main navigation" className="bento-island" data-expanded={open} data-visible={visualOpen} data-closing={closing} onPointerEnter={e=>{if(!hoverSuppressed.current&&e.pointerType==="mouse"&&window.matchMedia("(min-width: 640px) and (hover: hover) and (pointer: fine)").matches)setHoverPath(pathname);}} onPointerMove={e=>{if(!hoverSuppressed.current&&e.pointerType==="mouse"&&window.matchMedia("(min-width: 640px) and (hover: hover) and (pointer: fine)").matches)setHoverPath(pathname);}} onPointerLeave={()=>{hoverSuppressed.current=false;if(open&&openPath!==pathname)beginExit();setHoverPath(null);}} onKeyDown={e=>{if(e.key==="Escape"&&open){e.preventDefault();close();trigger.current?.focus();}}}>
    <div className="island-header">
    <button ref={trigger} type="button" className="bento-island-button" aria-expanded={open} aria-controls="bento-menu" aria-label={openPath===pathname?"Close menu":open?"Keep menu open":"Open portfolio menu"} onClick={()=>{if(openPath===pathname)close();else setOpenPath(pathname);}}>
     <Image src="/avatar-light.webp" alt="" width={44} height={44} unoptimized className="bento-island-avatar"/>
-    {open?<span className="island-profile-text"><span className="bento-dot-font">{DATA.name}</span><span className="island-profile-meta"><i/>Open to work · Vasai {time}</span></span>:<><span className="bento-dot-font">{section}</span><span className="bento-island-divider" aria-hidden="true"/><span className="bento-island-clock">{time}</span><span className="bento-signal" aria-hidden="true"><i/><i/><i/><i/></span></>}
+    {visualOpen?<span className="island-profile-text"><span className="bento-dot-font">{DATA.name}</span><span className="island-profile-meta"><i/>Open to work · Vasai {time}</span></span>:<><span className="bento-dot-font">{section}</span><span className="bento-island-divider" aria-hidden="true"/><span className="bento-island-clock">{time}</span><span className="bento-signal" aria-hidden="true"><i/><i/><i/><i/></span></>}
    </button>
-   {open&&<button type="button" className="island-theme-control" aria-label={dark?"Menu: switch to light mode":"Menu: switch to dark mode"} onClick={()=>setTheme(dark?"light":"dark")}>{dark?<Moon size={20}/>:<Sun size={20}/>}</button>}
+   {visualOpen&&<button inert={!open} type="button" className="island-theme-control" aria-label={dark?"Menu: switch to light mode":"Menu: switch to dark mode"} onClick={()=>setTheme(dark?"light":"dark")}>{dark?<Moon size={20}/>:<Sun size={20}/>}</button>}
    </div>
-   <div id="bento-menu" className="bento-menu" hidden={!open}>
+   <div id="bento-menu" className="bento-menu" hidden={!visualOpen} inert={!open} aria-hidden={!open}>
     <div className="island-shortcuts">
      <a href={DATA.contact.social.email.url} onClick={close}><Mail size={18}/>Email</a>
      <Link href="/resume" onClick={close}><FileText size={18}/>Résumé</Link>

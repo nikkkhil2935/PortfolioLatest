@@ -207,3 +207,38 @@ try{
   }finally{await ctx.close();}
  }
 }finally{await mobile.close();}
+
+/* Real finite motion budgets, not just reduced-motion screenshots. */
+for(const engine of [chromium,webkit]){
+ const motionBrowser=await engine.launch();
+ try{
+  const ctx=await motionBrowser.newContext({viewport:{width:1440,height:900},reducedMotion:"no-preference"});
+  const page=await ctx.newPage();
+  await page.goto("http://localhost:3000/");
+  await page.evaluate(()=>document.fonts.ready);
+  await page.mouse.move(2,2);
+  await page.locator(".bento-island-button").focus();
+  await page.locator(".bento-island-button").press("Enter");
+  await page.waitForFunction(()=>document.querySelector(".bento-island")?.getAttribute("data-expanded")==="true");
+  const enter=await page.locator(".bento-menu").evaluate(el=>parseFloat(getComputedStyle(el).animationDuration)*1000);
+  assert.ok(enter>0&&enter<300,"Menu entrance under 300ms");
+  await page.waitForTimeout(190);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(".bento-island").getAttribute("data-expanded"),"false");
+  assert.equal(await page.locator(".bento-menu").getAttribute("inert"),"");
+  const exit=await page.locator(".bento-menu").evaluate(el=>parseFloat(getComputedStyle(el).animationDuration)*1000);
+  assert.ok(exit>0&&enter+exit<300,"Combined menu entry and exit under 300ms");
+  await page.waitForFunction(()=>document.querySelector(".bento-menu")?.hidden===true);
+  const finite=await page.evaluate(()=>[...document.querySelectorAll(".bento-tile,.bento-arrow,.bento-social,.bento-cover")].flatMap(el=>getComputedStyle(el).transitionDuration.split(",").map(s=>parseFloat(s)*1000)));
+  assert.ok(finite.every(ms=>ms<300),"All card interaction durations under 300ms");
+  await page.locator(".bento-works").click();
+  await page.waitForURL("**/projects");
+  await page.waitForFunction(()=>!document.documentElement.hasAttribute("data-portfolio-transition"));
+  assert.equal(await page.locator("h1").count(),1);
+  assert.ok(await page.locator(".archive-project").count()>0);
+  await page.goBack();
+  await page.waitForURL("http://localhost:3000/");
+  assert.equal(await page.locator(".bento-tile").count(),10);
+  await ctx.close();
+ }finally{await motionBrowser.close();}
+}
