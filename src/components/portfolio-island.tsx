@@ -30,6 +30,16 @@ function isActive(path:string,href:string){
 }
 export default function PortfolioIsland(){
  const pathname=usePathname();
+ // Next may retain a visible scroll position on client-side navigation.
+ // Reset only on a path change without a fragment; explicit chapter links stay intact.
+ const previousPath=useRef(pathname);
+ useEffect(()=>{
+  if(previousPath.current===pathname)return;
+  previousPath.current=pathname;
+  if(window.location.hash)return;
+  const frame=window.requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:"instant"}));
+  return ()=>window.cancelAnimationFrame(frame);
+ },[pathname]);
  const {time}=usePortfolioClock();
  const {resolvedTheme,setTheme}=useTheme();
  const mounted=useSyncExternalStore(mountedSubscribe,mountedClient,mountedServer);
