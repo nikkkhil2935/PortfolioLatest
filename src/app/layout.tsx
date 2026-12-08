@@ -1,4 +1,5 @@
 import PortfolioIsland from "@/components/portfolio-island";
+import PortfolioMotion from "@/components/portfolio-motion";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
@@ -75,6 +76,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} storageKey="portfolio-theme">
           <TooltipProvider delayDuration={0}>
             <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:p-4">Skip to content</a>
+            <PortfolioMotion />
             <PortfolioIsland />
             <div className="portfolio-original-shell relative z-10">{children}</div>
           </TooltipProvider>
