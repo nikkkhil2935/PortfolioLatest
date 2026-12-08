@@ -213,7 +213,23 @@ body.portfolio-root { background: oklch(.12 0 0); }
 .archive-index-links a,.archive-tags span,.archive-actions a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 12px;color:var(--ink);font:400 11px/1.35 var(--font-mono),monospace;text-decoration:none;overflow-wrap:anywhere;}
 .archive-index-links a span{color:var(--muted-text);}
 .archive-index-links a:hover,.archive-actions a:hover{filter:brightness(.85);text-decoration:underline;}
-.archive-project{display:flex;flex-direction:column;gap:20px;min-height:360px;scroll-margin-top:76px;}
+.archive-project{display:flex;flex-direction:column;gap:20px;height:auto;min-height:360px;scroll-margin-top:76px;}
+.archive-project>*{flex-shrink:0;min-width:0;}
+.archive-project .archive-actions a{flex:0 0 auto;max-width:100%;min-height:44px;}
+.archive-project .archive-actions svg{flex:none;}
+.archive-project-grid{grid-auto-rows:auto;}
+@media(max-width:639px){
+ /* Normal document flow prevents iOS Safari from undersizing grid/flex cards
+    when a long description or technology list wraps after font loading. */
+ .project-archive{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+ .archive-project-grid{display:block;}
+ .archive-project-grid>*+*{margin-block-start:var(--archive-gap);}
+ .archive-project-grid>.archive-project{display:block;height:auto;min-height:0;padding:16px 16px 20px;}
+ .archive-project>*+*{margin-block-start:16px;}
+ .archive-project .archive-facts{margin-block-start:16px;}
+ .archive-project .archive-actions{margin-block-start:16px;align-items:stretch;}
+}
+
 .archive-project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
 .archive-project-top>span{font-size:20px;color:var(--muted-text);}
 .archive-project-top p{display:flex;gap:8px;align-items:center;}
