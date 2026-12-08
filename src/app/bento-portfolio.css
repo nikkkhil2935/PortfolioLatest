@@ -494,3 +494,15 @@ body.portfolio-root { background: oklch(.12 0 0); }
  .bento-home{--gap:12px;--home-pad:12px;}
  body:has(.bento-home) .bento-island-wrap{top:16px;}
 }
+
+/* Keep the face rather than the full-width image as the framing priority.
+   Cap the rendered portrait width by the available card HEIGHT, so a wide
+   monitor cannot zoom into the face and crop the chin. The original light
+   background and color portrait remain identical in both themes. */
+.bento-photo-frame{container-type:size;}
+.bento-portrait-window{position:absolute;inset:3% 0 0;margin-inline:auto;width:min(100%,92cqh);overflow:hidden;}
+.bento-photo-frame .bento-portrait{object-fit:cover;object-position:center top;}
+@supports not (width:1cqh){
+ .bento-portrait-window{width:100%;}
+ .bento-photo-frame .bento-portrait{object-fit:contain;object-position:center bottom;}
+}

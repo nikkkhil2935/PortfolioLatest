@@ -109,6 +109,9 @@ try{
   assert.ok(layout.headlineTop>=layout.topContentBottom && layout.headlineBottom<=layout.socialBottom && layout.socialBottom<=layout.introBottom, "Intro content should not overlap or clip");
   assert.ok(layout.photoTop<=layout.introBottom+9,"Portrait immediately follows intro");
   assert.ok(Math.min(layout.photoBottom,layout.islandTop)-layout.photoTop>=layout.photoHeight*.8,"At least 80% of portrait should appear before floating navigation");
+  await page.locator(".bento-portrait").evaluate(img=>img.decode());
+  const visible=await page.locator(".bento-portrait").evaluate(img=>{const r=img.getBoundingClientRect(),scale=Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight);return {height:r.height/scale/img.naturalHeight,width:r.width/scale/img.naturalWidth};});
+  assert.ok(visible.height>=.65&&visible.width>=.65,"Mobile portrait must preserve head and chin");
   await context.close();
  }
  for(const [viewport,expectedColumns,expectedRows] of [[{width:768,height:1024},4,6],[{width:1024,height:768},5,6],[{width:1280,height:600},5,6],[{width:1366,height:650},5,6],[{width:1440,height:900},5,6],[{width:1640,height:798},5,6],[{width:1920,height:900},5,6],[{width:2560,height:1080},5,6]]){
@@ -122,8 +125,10 @@ try{
    return Math.min(...tiles.map(rect=>rect.top))-island.bottom;
   });
   const portrait=await page.locator(".bento-portrait").evaluate(e=>{const r=e.getBoundingClientRect(),p=e.parentElement.getBoundingClientRect();return {width:r.width,height:r.height,parentWidth:p.width,parentHeight:p.height};});
-  assert.equal(portrait.width,portrait.parentWidth,"Portrait fills card width");
-  assert.equal(portrait.height,portrait.parentHeight,"Portrait fills card height");
+  assert.equal(portrait.width,portrait.parentWidth,"Portrait fills its framing window");
+  assert.equal(portrait.height,portrait.parentHeight,"Portrait fills its framing window height");
+  const framing=await page.locator(".bento-portrait").evaluate(img=>{const r=img.getBoundingClientRect(),frame=img.closest(".bento-photo-frame").getBoundingClientRect();const scale=Math.max(r.width/img.naturalWidth,r.height/img.naturalHeight);return {visibleSourceHeight:r.height/scale/img.naturalHeight,visibleSourceWidth:r.width/scale/img.naturalWidth,center:Math.abs((r.left+r.right-frame.left-frame.right)/2),headroom:r.top-frame.top,bottomGap:frame.bottom-r.bottom,width:r.width,frameHeight:frame.height};});
+  assert.ok(framing.visibleSourceHeight>=.65&&framing.visibleSourceWidth>=.65&&framing.center<=1&&framing.headroom>=0&&Math.abs(framing.bottomGap)<=1&&framing.width<=framing.frameHeight*.92+1,`Face and chin framing at ${viewport.width}px: ${JSON.stringify(framing)}`);
   if(viewport.width>=1024){
    const geometry=await page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),intro=r(".bento-intro"),photo=r(".bento-photo"),status=r(".bento-status"),island=r(".bento-island"),clock=r(".bento-date"),grid=r(".bento-grid");return {intro:intro.width/grid.width,photo:photo.width/grid.width,status:status.width/grid.width,clockClear:clock.right<=island.left||clock.top>=island.bottom,top:Math.abs(intro.top-photo.top)};});
    assert.ok(Math.abs(geometry.intro-.455)<.035&&Math.abs(geometry.photo-.30)<.035&&Math.abs(geometry.status-.235)<.035&&geometry.clockClear&&geometry.top<1,"Desktop reference proportions and clock clearance");
