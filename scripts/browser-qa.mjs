@@ -10,10 +10,12 @@ try{
   const context=await browser.newContext({viewport,reducedMotion:"reduce"});
   const page=await context.newPage();
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
-  for(const path of ["/","/projects","/story","/resources","/content","/resume","/work/text-to-handwriting","/work/kubeguard","/blog/typescript-best-practices"]){
+  for(const path of ["/","/projects","/story","/resources","/tools","/content","/resume","/work/text-to-handwriting","/work/kubeguard","/blog/typescript-best-practices"]){
    const r=await page.goto("http://localhost:3000"+path);
    assert.equal(r?.status(),200,path);assert.equal(await page.locator("h1").count(),1,path);
    if(path==="/resources"){assert.equal(await page.locator(".resource-archive-grid").count(),2);assert.equal(await page.locator(".archive-hero-grid .archive-card").count(),2);}
+   if(path==="/tools"){assert.equal(await page.locator(".resource-skill-grid").count(),1);assert.equal(await page.locator(".resource-archive-grid").count(),0);}
+   if(path==="/resources")assert.equal(await page.locator(".resource-skill-grid").count(),0);
    if(path==="/story"){assert.equal(await page.locator(".story-hero-grid .archive-card").count(),2);assert.equal(await page.locator(".story-index a").count(),5);}
    if(path.startsWith("/blog/"))assert.equal(await page.locator(".archive-footer").count(),1,"Journal articles share the site footer");
    if(path.startsWith("/work/"))assert.equal(await page.locator("main img").count(),0,"Project details must have no images");
@@ -40,7 +42,7 @@ try{
   await page.waitForFunction(()=>document.querySelector(".bento-island")?.getAttribute("data-expanded")==="true");
   assert.equal(await page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Projects",exact:true}).count(),1);
   assert.equal(await page.locator(".island-shortcuts a").count(),3);
-  assert.equal(await page.locator(".island-route-grid a").count(),6);
+  assert.equal(await page.locator(".island-route-grid a").count(),7);
   const menuGeometry=await page.evaluate(()=>{const theme=document.querySelector(".island-theme-control").getBoundingClientRect(),header=document.querySelector(".island-header").getBoundingClientRect(),shortcuts=document.querySelector(".island-shortcuts").getBoundingClientRect();return {contained:theme.top>=header.top&&theme.bottom<=header.bottom&&theme.right<=header.right,clearance:shortcuts.top-theme.bottom};});
   assert.ok(menuGeometry.contained&&menuGeometry.clearance>=0,"Theme button must stay in header, not overlap GitHub");
   if(viewport.width>=640){
@@ -61,6 +63,8 @@ try{
   assert.equal(await page.locator(".bento-status a").getAttribute("href"),"mailto:nikhilpatil29032005@gmail.com");
   assert.equal(await page.locator(".bento-works").getAttribute("href"),"/projects");
   assert.equal(await page.locator(".bento-about").getAttribute("href"),"/story");
+  assert.equal(await page.locator(".bento-tools").getAttribute("href"),"/tools");
+  assert.equal(await page.locator(".bento-socials a[aria-label=LinkedIn]").getAttribute("href"),"https://www.linkedin.com/in/nikhilpatil2935");
   assert.equal(await page.locator(".bento-journal").getAttribute("href"),"/content");
   await page.mouse.move(2,2);
   await page.getByRole("button",{name:"Switch to dark mode",exact:true}).click();
@@ -160,3 +164,39 @@ try {
   } finally {await context.close();}
  }
 } finally {await safari.close();}
+
+/* Exercise moving rails, route transitions and card/footer geometry on mobile WebKit. */
+const mobile=await webkit.launch();
+try{
+ for(const width of [320,390,430]){
+  const ctx=await mobile.newContext({viewport:{width,height:740},isMobile:true,hasTouch:true,deviceScaleFactor:3,reducedMotion:"no-preference"});
+  try{
+   const page=await ctx.newPage();
+   await page.goto("http://localhost:3000/");
+   await page.evaluate(()=>document.fonts.ready);
+   const tracks=page.locator(".bento-hello .bento-ticker-track,.bento-about .bento-ticker-track,.bento-resources .bento-ticker-track,.bento-stack-track");
+   assert.equal(await tracks.count(),5);
+   const getPositions=()=>tracks.evaluateAll(els=>els.map(el=>({x:new DOMMatrix(getComputedStyle(el).transform).m41,state:getComputedStyle(el).animationPlayState,loop:getComputedStyle(el).animationIterationCount,groups:[...el.children].map(e=>e.getBoundingClientRect().width)})));
+   const first=await getPositions();await page.waitForTimeout(300);const second=await getPositions();
+   for(let i=0;i<first.length;i++){
+    assert.equal(second[i].state,"running");
+    assert.equal(second[i].loop,"infinite");
+    assert.ok(Math.abs(second[i].x-first[i].x)>.1,"Marquee moves on WebKit");
+    assert.ok(Math.abs(second[i].groups[0]-second[i].groups[1])<1,"Equal loop groups");
+   }
+   for(const [selector,path] of [[".bento-tools","/tools"],[".bento-resources","/resources"],[".bento-about","/story"],[".bento-works","/projects"],[".bento-journal","/content"]]){
+    await page.goto("http://localhost:3000/");
+    await page.locator(selector).click();
+    await page.waitForURL("**"+path);
+    await page.waitForFunction(()=>window.scrollY<2);
+    await page.evaluate(()=>document.fonts.ready);
+    await page.waitForTimeout(300);
+    const problems=await page.locator(".archive-hero-grid>.archive-card,.archive-footer-bottom").evaluateAll(cards=>cards.flatMap(card=>{
+     const r=card.getBoundingClientRect();
+     return [...card.children].filter(el=>{const b=el.getBoundingClientRect();return b.top<r.top+8||b.bottom>r.bottom-8||b.left<r.left+7||b.right>r.right-7;}).map(el=>({card:card.className,child:el.className}));
+    }));
+    assert.deepEqual(problems,[],width+" "+path+" card geometry");
+   }
+  }finally{await ctx.close();}
+ }
+}finally{await mobile.close();}

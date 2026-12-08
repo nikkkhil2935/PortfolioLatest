@@ -21,7 +21,7 @@ export function usePortfolioClock(){
     day:new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",weekday:"long"}).format(date),
   }:{time:"--:--",day:"India"};
 }
-const routes=[["Home","/"],["Projects","/projects"],["Content","/content"],["Story","/story"],["Resources","/resources"]];
+const routes=[["Home","/"],["Projects","/projects"],["Content","/content"],["Story","/story"],["Resources","/resources"],["Tools","/tools"]];
 const mountedSubscribe=()=>()=>{};
 const mountedClient=()=>true;
 const mountedServer=()=>false;
