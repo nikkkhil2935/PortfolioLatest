@@ -499,7 +499,14 @@ body.portfolio-root { background: oklch(.12 0 0); }
    monitor cannot zoom into the face and crop the chin. The original light
    background and color portrait remain identical in both themes. */
 .bento-photo-frame{container-type:size;}
-.bento-portrait-window{position:absolute;inset:3% 0 0;margin-inline:auto;width:min(100%,92cqh);overflow:hidden;}
+.bento-portrait-window{position:absolute;inset:3% 0 0;margin-inline:auto;width:min(100%,96cqh);overflow:hidden;}
+/* Feather only the lower shoulders on wide cards; the face and hair stay opaque. */
+@container (min-aspect-ratio: 24/25){
+ .bento-portrait-window{
+  mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,#000 0%,#000 47%,transparent 76%);
+  mask-composite:add;
+ }
+}
 .bento-photo-frame .bento-portrait{object-fit:cover;object-position:center top;}
 @supports not (width:1cqh){
  .bento-portrait-window{width:100%;}
